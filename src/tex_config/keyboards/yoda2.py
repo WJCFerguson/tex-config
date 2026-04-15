@@ -27,10 +27,12 @@ YODA2_MATRIX: dict[str, int] = {
     "dot": 0x21,  # colRow "4,1"
     "slash": 0x29,  # colRow "5,1"
     "right_shift": 0x31,  # colRow "6,1"
+    "international1": 0x39,  # colRow "7,1" — JIS Ro key
     # Row 2
     "apostrophe": 0x02,  # colRow "0,2"
     "enter": 0x0A,  # colRow "1,2"
     "left_shift": 0x12,  # colRow "2,2"
+    "non_us_backslash": 0x1A,  # colRow "3,2" — ISO key next to left shift
     "z": 0x22,  # colRow "4,2"
     "x": 0x2A,  # colRow "5,2"
     "c": 0x32,  # colRow "6,2"
@@ -68,7 +70,7 @@ YODA2_MATRIX: dict[str, int] = {
     "0": 0x16,  # colRow "2,6"
     "minus": 0x1E,  # colRow "3,6"
     "equal": 0x26,  # colRow "4,6"
-    "split_backspace": 0x2E,  # colRow "5,6" (DIY split backspace, disabled by default)
+    "international3": 0x2E,  # colRow "5,6" — JIS Yen key / DIY split backspace
     "backspace": 0x36,  # colRow "6,6"
     "tab": 0x3E,  # colRow "7,6"
     # Row 7
@@ -118,6 +120,9 @@ YODA2_MATRIX: dict[str, int] = {
     "mute": 0x65,  # colRow "12,5"
     "vol_down": 0x66,  # colRow "12,6"
     "vol_up": 0x67,  # colRow "12,7"
+    # Column 13 — JIS-only bottom row keys
+    "international2": 0x6E,  # colRow "13,6" — JIS Katakana/Hiragana
+    "international5": 0x6F,  # colRow "13,7" — JIS Muhenkan
 }
 
 _YODA2_FN1_DEFAULTS: dict[str, str] = {

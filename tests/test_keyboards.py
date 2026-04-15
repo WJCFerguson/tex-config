@@ -117,8 +117,10 @@ class TestYoda2Model:
     def test_matrix_spacebar(self, yoda2: KeyboardModel) -> None:
         assert yoda2.matrix["spacebar"] == 0x18
 
-    def test_matrix_split_backspace(self, yoda2: KeyboardModel) -> None:
-        assert yoda2.matrix["split_backspace"] == 0x2E  # DIY split backspace
+    def test_matrix_international3(self, yoda2: KeyboardModel) -> None:
+        assert (
+            yoda2.matrix["international3"] == 0x2E
+        )  # colRow "5,6" — JIS Yen / split backspace
 
     def test_matrix_grave(self, yoda2: KeyboardModel) -> None:
         assert yoda2.matrix["grave"] == 0x07  # colRow "0,7"
@@ -142,9 +144,22 @@ class TestYoda2Model:
     def test_matrix_mute(self, yoda2: KeyboardModel) -> None:
         assert yoda2.matrix["mute"] == 0x65  # colRow "12,5"
 
+    # ISO/JIS matrix positions
+    def test_matrix_non_us_backslash(self, yoda2: KeyboardModel) -> None:
+        assert yoda2.matrix["non_us_backslash"] == 0x1A  # colRow "3,2"
+
+    def test_matrix_international1(self, yoda2: KeyboardModel) -> None:
+        assert yoda2.matrix["international1"] == 0x39  # colRow "7,1"
+
+    def test_matrix_international5(self, yoda2: KeyboardModel) -> None:
+        assert yoda2.matrix["international5"] == 0x6F  # colRow "13,7"
+
+    def test_matrix_international2(self, yoda2: KeyboardModel) -> None:
+        assert yoda2.matrix["international2"] == 0x6E  # colRow "13,6"
+
     def test_matrix_key_count(self, yoda2: KeyboardModel) -> None:
-        # 62 main + 8 col8 + 2 col9 + 8 col10 + 8 col11 + 7 col12 = 95
-        assert len(yoda2.matrix) == 95
+        # 95 ANSI + 4 ISO/JIS positions = 99 (split_backspace renamed to international3)
+        assert len(yoda2.matrix) == 99
 
     # FN positions
     def test_fn1_positions(self, yoda2: KeyboardModel) -> None:
