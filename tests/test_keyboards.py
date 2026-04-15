@@ -50,7 +50,7 @@ class TestShinobiModel:
         shinobi: KeyboardModel,
     ) -> None:
         defaults = shinobi.get_defaults("ansi")
-        assert len(defaults.fn_positions[1]["fn1"]) >= 2
+        assert len(defaults.fn_positions["fn1"]) >= 2
 
     def test_fn1_defaults_left_arrow(self, shinobi: KeyboardModel) -> None:
         defaults = shinobi.get_defaults("ansi")

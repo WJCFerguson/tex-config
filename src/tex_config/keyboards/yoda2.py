@@ -91,11 +91,7 @@ _YODA2_FN1_DEFAULTS: dict[str, str] = {
 }
 
 _ANSI_DEFAULTS = LayoutDefaults(
-    fn_positions={
-        1: {"fn1": [0x00, 0x46]},  # left_control + mouse_middle
-        2: {"fn1": [0x30, 0x46]},  # right_win + mouse_middle
-        3: {"fn1": [0x30, 0x46]},  # right_win + mouse_middle
-    },
+    fn_positions={"fn1": [0x00, 0x46]},  # left_control + mouse_middle
     fn1_defaults=_YODA2_FN1_DEFAULTS,
 )
 

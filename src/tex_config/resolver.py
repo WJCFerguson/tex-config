@@ -148,8 +148,7 @@ def resolve(config: Config) -> ResolvedConfig:
                 rp.fn_positions[fn_name] = [model.matrix[k] for k in key_names]
 
         # Apply default FN positions for layers not overridden
-        profile_defaults = defaults.fn_positions.get(profile_num, {})
-        for fn_name, default_positions in profile_defaults.items():
+        for fn_name, default_positions in defaults.fn_positions.items():
             if fn_name not in rp.fn_positions:
                 rp.fn_positions[fn_name] = list(default_positions)
 

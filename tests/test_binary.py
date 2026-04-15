@@ -24,7 +24,7 @@ def _first_diff(a: bytes, b: bytes) -> int | None:
 
 
 def _default_config() -> ResolvedConfig:
-    p1 = ResolvedProfile(fn_positions={"fn1": [0x00, 0x46]})
+    p1 = ResolvedProfile(fn_positions={"fn1": [0x30, 0x46]})
     p2 = ResolvedProfile(fn_positions={"fn1": [0x30, 0x46]})
     p3 = ResolvedProfile(fn_positions={"fn1": [0x30, 0x46]})
     return ResolvedConfig(profiles=[p1, p2, p3])
@@ -33,7 +33,7 @@ def _default_config() -> ResolvedConfig:
 def _caps2ctrl_config() -> ResolvedConfig:
     p1 = ResolvedProfile(
         key_changes={(0x39, 0): 0xE0},
-        fn_positions={"fn1": [0x00, 0x46]},
+        fn_positions={"fn1": [0x30, 0x46]},
     )
     p2 = ResolvedProfile(fn_positions={"fn1": [0x30, 0x46]})
     p3 = ResolvedProfile(fn_positions={"fn1": [0x30, 0x46]})
@@ -78,7 +78,7 @@ class TestEncode:
         ]
 
         p1 = ResolvedProfile(
-            fn_positions={"fn1": [0x00, 0x46]},
+            fn_positions={"fn1": [0x30, 0x46]},
             macro_bindings=[
                 ResolvedMacroBinding(source_keycode=0x16, layer_index=0, macro_index=0),
             ],

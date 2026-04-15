@@ -11,6 +11,8 @@ profiles:
         # Swap CapsLock and Left Control
         capslock: left_control
         left_control: capslock
+        # Make the FN key send Ctrl (completes the Ctrl/FN swap below)
+        fn_key: left_control
       fn1:
         # Number row becomes F-keys on FN1
         1: f1
@@ -27,7 +29,8 @@ profiles:
         equal: f12
         escape: grave
     fn_keys:
-      fn1: [right_alt, mouse_middle]
+      # Swap: FN1 on Ctrl key position (matches web configurator profile 1 default)
+      fn1: [left_control, mouse_middle]
 
   profile_2:
     layers:

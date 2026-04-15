@@ -38,7 +38,7 @@ class TestDefaultFnPositions:
 
     def test_profile1_default_fn1(self) -> None:
         result = resolve(_empty_config())
-        assert result.profiles[0].fn_positions["fn1"] == [0x00, 0x46]
+        assert result.profiles[0].fn_positions["fn1"] == [0x30, 0x46]
 
     def test_profile2_default_fn1(self) -> None:
         result = resolve(_empty_config())
@@ -48,11 +48,12 @@ class TestDefaultFnPositions:
         result = resolve(_empty_config())
         assert result.profiles[2].fn_positions["fn1"] == [0x30, 0x46]
 
-    def test_profile1_vs_profile2_differ(self) -> None:
+    def test_all_profiles_same_default_fn1(self) -> None:
         result = resolve(_empty_config())
         p1_fn1 = result.profiles[0].fn_positions["fn1"]
         p2_fn1 = result.profiles[1].fn_positions["fn1"]
-        assert p1_fn1 != p2_fn1
+        p3_fn1 = result.profiles[2].fn_positions["fn1"]
+        assert p1_fn1 == p2_fn1 == p3_fn1
 
 
 class TestKeyRemap:

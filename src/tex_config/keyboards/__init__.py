@@ -9,13 +9,13 @@ class LayoutDefaults:
 
     key_assignments: non-identity key mappings in default config
         {(key_name, layer_name): target_key_name}
-    fn_positions: default FN key matrix positions per profile
-        {profile_num: {"fn1": [pos1, pos2], ...}}
+    fn_positions: default FN key matrix positions
+        {"fn1": [pos1, pos2], ...}
     fn1_defaults: default FN1 layer bindings {source_name: target_name}
     """
 
     key_assignments: dict[tuple[str, str], str] = field(default_factory=dict)
-    fn_positions: dict[int, dict[str, list[int]]] = field(default_factory=dict)
+    fn_positions: dict[str, list[int]] = field(default_factory=dict)
     fn1_defaults: dict[str, str] = field(default_factory=dict)
 
 

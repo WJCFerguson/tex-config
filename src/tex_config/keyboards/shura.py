@@ -89,11 +89,7 @@ _SHURA_FN1_DEFAULTS: dict[str, str] = {
 }
 
 _ANSI_DEFAULTS = LayoutDefaults(
-    fn_positions={
-        1: {"fn1": [0x28]},  # right_alt as FN (capslock-style)
-        2: {"fn1": [0x28]},  # right_alt as FN
-        3: {"fn1": [0x28]},  # right_alt as FN
-    },
+    fn_positions={"fn1": [0x28]},  # right_alt as FN
     fn1_defaults=_SHURA_FN1_DEFAULTS,
 )
 

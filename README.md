@@ -62,7 +62,7 @@ profiles:
         3: f3
         escape: grave
     fn_keys:
-      fn1: [right_alt, mouse_middle]
+      fn1: [left_control, mouse_middle]
 ```
 
 3. Build the `.TEX` file:
@@ -116,6 +116,15 @@ profiles:
       fn1: [right_alt, mouse_middle]
       fn2: [capslock]
 ```
+
+> **Note (Shinobi):** The web configurator's profile 1 default swaps the physical Ctrl and FN keys — Ctrl moves to the corner and FN takes the Ctrl position. This tool uses uniform defaults across all profiles (FN on the dedicated `fn_key`, Ctrl on `left_control`). To replicate the web configurator's profile 1 swap:
+> ```yaml
+>     layers:
+>       normal:
+>         fn_key: left_control        # FN key sends Ctrl
+>     fn_keys:
+>       fn1: [left_control, mouse_middle]  # Ctrl key activates FN1
+> ```
 
 ### Macros
 

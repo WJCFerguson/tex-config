@@ -125,11 +125,7 @@ _SHINOBI_FN1_DEFAULTS: dict[str, str] = {
 }
 
 _ANSI_DEFAULTS = LayoutDefaults(
-    fn_positions={
-        1: {"fn1": [0x00, 0x46]},  # left_control + mouse_middle
-        2: {"fn1": [0x30, 0x46]},  # fn_key (G12) + mouse_middle
-        3: {"fn1": [0x30, 0x46]},  # fn_key (G12) + mouse_middle
-    },
+    fn_positions={"fn1": [0x30, 0x46]},  # fn_key (G12) + mouse_middle
     fn1_defaults=_SHINOBI_FN1_DEFAULTS,
 )
 
