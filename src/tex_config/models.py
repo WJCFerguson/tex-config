@@ -3,6 +3,7 @@
 from typing import Annotated, Literal, Self
 
 from pydantic import BaseModel, Field, model_validator
+from pydantic.functional_validators import BeforeValidator
 
 from tex_config.keycode import KEYCODES, MACRO_NAMES
 
@@ -10,6 +11,23 @@ from tex_config.keycode import KEYCODES, MACRO_NAMES
 _ALL_KEY_NAMES = sorted(KEYCODES.keys()) + sorted(MACRO_NAMES.keys())
 # Source keys (what you remap FROM) — only regular keys, not macro targets
 _SOURCE_KEY_NAMES = sorted(KEYCODES.keys())
+
+
+def _coerce_str_keys(v: object) -> object:
+    """Coerce dict keys to str — YAML parses bare digits as int."""
+    if isinstance(v, dict):
+        return {
+            str(k): (_coerce_str_keys(inner) if isinstance(inner, dict) else inner)
+            for k, inner in v.items()
+        }
+    return v
+
+
+# Layer dicts where YAML may produce int keys for digit key names
+CoercedLayerDict = Annotated[
+    dict[str, dict[str, str]],
+    BeforeValidator(_coerce_str_keys),
+]
 
 LayerName = Literal["normal", "fn1", "fn2", "fn3"]
 FnLayerName = Literal["fn1", "fn2", "fn3"]
@@ -96,7 +114,7 @@ class ProfileConfig(BaseModel):
     """Configuration overrides for a single profile."""
 
     layers: Annotated[
-        dict[str, dict[str, str]],
+        CoercedLayerDict,
         Field(
             default={},
             description="Key remappings per layer.",

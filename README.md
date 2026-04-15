@@ -57,9 +57,9 @@ profiles:
         capslock: left_control
         left_control: capslock
       fn1:
-        "1": f1
-        "2": f2
-        "3": f3
+        1: f1
+        2: f2
+        3: f3
         escape: grave
     fn_keys:
       fn1: [right_alt, mouse_middle]
@@ -200,7 +200,7 @@ All key names are lowercase with underscores. Some common ones:
 | Key | Name |
 |-----|------|
 | A-Z | `a` through `z` |
-| 0-9 | `"0"` through `"9"` (quote in YAML) |
+| 0-9 | `0` through `9` |
 | F1-F12 | `f1` through `f12` |
 | Modifiers | `left_control`, `right_shift`, `left_alt`, `left_win`, etc. |
 | Navigation | `home`, `end`, `page_up`, `page_down`, `insert`, `delete` |
