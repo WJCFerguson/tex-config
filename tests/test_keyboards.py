@@ -136,7 +136,16 @@ class TestYoda2Model:
         assert "yoda2" in KEYBOARDS
 
     def test_yoda2_supported_layouts(self, yoda2: KeyboardModel) -> None:
-        assert yoda2.supported_layouts == ["ansi"]
+        assert yoda2.supported_layouts == ["ansi", "iso", "jis"]
+
+    def test_iso_fn_key_sends_right_alt(self, yoda2: KeyboardModel) -> None:
+        defaults = yoda2.get_defaults("iso")
+        assert defaults.key_assignments[("fn_key", "normal")] == "right_alt"
+
+    def test_iso_fn_positions_same_as_ansi(self, yoda2: KeyboardModel) -> None:
+        ansi = yoda2.get_defaults("ansi")
+        iso = yoda2.get_defaults("iso")
+        assert iso.fn_positions == ansi.fn_positions
 
     # Bottom row — the keys that were wrong
     def test_matrix_right_alt(self, yoda2: KeyboardModel) -> None:
@@ -230,7 +239,20 @@ class TestShuraModel:
         assert "shura" in KEYBOARDS
 
     def test_shura_supported_layouts(self, shura: KeyboardModel) -> None:
-        assert shura.supported_layouts == ["ansi"]
+        assert shura.supported_layouts == ["ansi", "iso", "jis"]
+
+    def test_iso_backslash_sends_enter(self, shura: KeyboardModel) -> None:
+        defaults = shura.get_defaults("iso")
+        assert defaults.key_assignments[("backslash", "normal")] == "enter"
+
+    def test_jis_escape_sends_grave(self, shura: KeyboardModel) -> None:
+        defaults = shura.get_defaults("jis")
+        assert defaults.key_assignments[("escape", "normal")] == "grave"
+
+    def test_iso_fn_positions_same_as_ansi(self, shura: KeyboardModel) -> None:
+        ansi = shura.get_defaults("ansi")
+        iso = shura.get_defaults("iso")
+        assert iso.fn_positions == ansi.fn_positions
 
     # Bottom row corrections
     def test_matrix_spacebar(self, shura: KeyboardModel) -> None:
@@ -332,7 +354,11 @@ class TestKodachiModel:
         assert "kodachi" in KEYBOARDS
 
     def test_kodachi_supported_layouts(self, kodachi: KeyboardModel) -> None:
-        assert kodachi.supported_layouts == ["ansi"]
+        assert kodachi.supported_layouts == ["ansi", "iso", "jis"]
+
+    def test_iso_fn1_positions(self, kodachi: KeyboardModel) -> None:
+        defaults = kodachi.get_defaults("iso")
+        assert defaults.fn_positions["fn1"] == [0x30, 0x46]
 
     # Same matrix as Yoda2
     def test_matrix_matches_yoda2_keys(self, kodachi: KeyboardModel) -> None:

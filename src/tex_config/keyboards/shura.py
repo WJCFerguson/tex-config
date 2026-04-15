@@ -131,12 +131,35 @@ _ANSI_DEFAULTS = LayoutDefaults(
     fn1_defaults=_SHURA_FN1_DEFAULTS,
 )
 
+_SHURA_ISO_KEY_ASSIGNMENTS: dict[tuple[str, str], str] = {
+    ("backslash", "normal"): "enter",
+    ("enter", "normal"): "backslash",
+}
+
+_ISO_DEFAULTS = LayoutDefaults(
+    key_assignments=_SHURA_ISO_KEY_ASSIGNMENTS,
+    fn_positions={"fn1": [0x2C, 0x46]},
+    fn1_defaults=_SHURA_FN1_DEFAULTS,
+)
+
+_SHURA_JIS_KEY_ASSIGNMENTS: dict[tuple[str, str], str] = {
+    ("escape", "normal"): "grave",
+    ("backslash", "normal"): "enter",
+    ("enter", "normal"): "backslash",
+}
+
+_JIS_DEFAULTS = LayoutDefaults(
+    key_assignments=_SHURA_JIS_KEY_ASSIGNMENTS,
+    fn_positions={"fn1": [0x2C, 0x46]},
+    fn1_defaults=_SHURA_FN1_DEFAULTS,
+)
+
 SHURA = KeyboardModel(
     name="shura",
-    supported_layouts=["ansi"],
+    supported_layouts=["ansi", "iso", "jis"],
     matrix=SHURA_MATRIX,
     available_keys=list(SHURA_MATRIX.keys()),
-    _defaults={"ansi": _ANSI_DEFAULTS},
+    _defaults={"ansi": _ANSI_DEFAULTS, "iso": _ISO_DEFAULTS, "jis": _JIS_DEFAULTS},
 )
 
 register_keyboard(SHURA)
