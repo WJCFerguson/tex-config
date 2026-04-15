@@ -129,9 +129,12 @@ _ANSI_DEFAULTS = LayoutDefaults(
     fn1_defaults=_SHINOBI_FN1_DEFAULTS,
 )
 
+# ISO and JIS have different bottom-row defaults (different key at position 6,0,
+# Enter/backslash swap, extra ISO key). Until those are properly mapped, only
+# ANSI is supported.
 SHINOBI = KeyboardModel(
     name="shinobi",
-    supported_layouts=["ansi", "iso", "jis"],
+    supported_layouts=["ansi"],
     matrix=SHINOBI_MATRIX,
     available_keys=list(SHINOBI_MATRIX.keys()),
     _defaults={"ansi": _ANSI_DEFAULTS},

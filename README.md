@@ -6,7 +6,7 @@ A local, offline CLI tool for configuring [TEX](https://tex.com.tw/) mechanical 
 
 ## Supported Keyboards
 
-- **Shinobi** (ANSI, ISO, JIS)
+- **Shinobi** (ANSI)
 - **Yoda2** (ANSI)
 - **Shura** (ANSI)
 

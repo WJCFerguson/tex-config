@@ -19,8 +19,7 @@ class TestShinobiModel:
         return KEYBOARDS["shinobi"]
 
     def test_supported_layouts(self, shinobi: KeyboardModel) -> None:
-        for layout in ("ansi", "iso", "jis"):
-            assert layout in shinobi.supported_layouts
+        assert shinobi.supported_layouts == ["ansi"]
 
     def test_matrix_capslock(self, shinobi: KeyboardModel) -> None:
         assert shinobi.matrix["capslock"] == 0x2C
