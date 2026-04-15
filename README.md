@@ -14,10 +14,10 @@ A local, offline CLI tool for configuring [TEX](https://tex.com.tw/) mechanical 
 
 TEX keyboards are configured through a [web tool](https://program.tex.com.tw/shinobi/) that produces a `.TEX` binary file you copy to the keyboard's USB storage. This works, but:
 
-- Requires an internet connection and a running server
-- No way to version-control your config
-- No way to diff changes
-- Re-creating a config from scratch if you want to tweak one key
+- It requires an internet connection and a running server
+- It provides no way to version-control your config
+- It provides no way to diff changes
+- It forces you to re-create your entire config from scratch to tweak one key
 
 `tex-config` replaces the web tool with a simple YAML file and a CLI command.
 
@@ -37,9 +37,16 @@ uv pip install .
 
 ## Quick Start
 
-1. Create a config file (e.g., `my-keyboard.yaml`):
+1. Export the schema for editor support (This step is optional but recommended; see [Schema](#tex-config-schema) below):
+
+```bash
+tex-config schema --output tex-config-schema.json
+```
+
+2. Create a config file (e.g., `my-keyboard.yaml`):
 
 ```yaml
+# yaml-language-server: $schema=tex-config-schema.json
 keyboard: shinobi
 layout: ansi
 
@@ -58,13 +65,13 @@ profiles:
       fn1: [right_alt, mouse_middle]
 ```
 
-2. Build the `.TEX` file:
+3. Build the `.TEX` file:
 
 ```bash
 tex-config build --input my-keyboard.yaml --output KEYMAP.TEX
 ```
 
-3. Copy `KEYMAP.TEX` to the keyboard:
+4. Copy `KEYMAP.TEX` to the keyboard:
    - Flip DIP switch 6 to ON
    - Reconnect the keyboard (it mounts as a USB drive)
    - Copy the file to the drive
@@ -169,10 +176,22 @@ Validates the config, resolves it against the keyboard's defaults, and writes th
 ### `tex-config schema`
 
 ```
-tex-config schema --output schema.json
+tex-config schema --output tex-config-schema.json
 ```
 
-Exports a JSON Schema for the config format. Use it in your editor for autocomplete and validation — most editors support JSON Schema for YAML files.
+Exports a JSON Schema for the config format. Use it in your editor for autocomplete and inline validation.
+
+To enable schema support, add a modeline comment as the first line of your YAML config:
+
+```yaml
+# yaml-language-server: $schema=tex-config-schema.json
+keyboard: shinobi
+...
+```
+
+This is recognised by the [YAML Language Server](https://github.com/redhat-developer/yaml-language-server) in LSP-compatible editors (for VS Code install the [YAML extension](https://marketplace.visualstudio.com/items?itemName=redhat.vscode-yaml)). It provides autocompletion for key names, validation of profile/macro numbers, and inline error highlighting.
+
+The path in the modeline is relative to the YAML file. You can also use an absolute path or a URL.
 
 ## Key Names
 
