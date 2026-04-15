@@ -7,13 +7,14 @@ from tex_config.keyboards import (
 )
 
 YODA2_MATRIX: dict[str, int] = {
-    # Row 0 - bottom row
+    # Row 0 - bottom row (l_ctrl, l_win, l_alt, space, r_alt, app, fn, r_ctrl)
     "left_control": 0x00,  # colRow "0,0"
     "left_win": 0x08,  # colRow "1,0"
     "left_alt": 0x10,  # colRow "2,0"
     "spacebar": 0x18,  # colRow "3,0"
-    "right_alt": 0x28,  # colRow "5,0"
-    "right_win": 0x30,  # colRow "6,0"
+    "right_alt": 0x20,  # colRow "4,0"
+    "application": 0x28,  # colRow "5,0"
+    "fn_key": 0x30,  # colRow "6,0" — dedicated TEX FN key (G12)
     "right_control": 0x38,  # colRow "7,0"
     # Row 1
     "b": 0x01,  # colRow "0,1"
@@ -64,11 +65,11 @@ YODA2_MATRIX: dict[str, int] = {
     "0": 0x16,  # colRow "2,6"
     "minus": 0x1E,  # colRow "3,6"
     "equal": 0x26,  # colRow "4,6"
-    "grave": 0x2E,  # colRow "5,6" (DIY split backspace)
+    "split_backspace": 0x2E,  # colRow "5,6" (DIY split backspace, disabled by default)
     "backspace": 0x36,  # colRow "6,6"
     "tab": 0x3E,  # colRow "7,6"
     # Row 7
-    "escape": 0x07,  # colRow "0,7"
+    "grave": 0x07,  # colRow "0,7"
     "1": 0x0F,  # colRow "1,7"
     "2": 0x17,  # colRow "2,7"
     "3": 0x1F,  # colRow "3,7"
@@ -76,22 +77,59 @@ YODA2_MATRIX: dict[str, int] = {
     "5": 0x2F,  # colRow "5,7"
     "6": 0x37,  # colRow "6,7"
     "7": 0x3F,  # colRow "7,7"
-    # Extended - trackpoint buttons
-    "mouse_left": 0x45,  # colRow "8,5" (G11)
+    # Column 8 — F-row left + escape + mouse buttons
+    "f4": 0x40,  # colRow "8,0"
+    "f3": 0x41,  # colRow "8,1"
+    "f2": 0x42,  # colRow "8,2"
+    "f1": 0x43,  # colRow "8,3"
+    "escape": 0x44,  # colRow "8,4"
+    "mouse_left": 0x45,  # colRow "8,5" (G9)
     "mouse_middle": 0x46,  # colRow "8,6" (G10)
-    "mouse_right": 0x47,  # colRow "8,7" (G9)
+    "mouse_right": 0x47,  # colRow "8,7" (G11)
+    # Column 9 — F-row mid
+    "f6": 0x4E,  # colRow "9,6"
+    "f5": 0x4F,  # colRow "9,7"
+    # Column 10 — F-row right + nav
+    "page_down": 0x50,  # colRow "10,0"
+    "end": 0x51,  # colRow "10,1"
+    "delete": 0x52,  # colRow "10,2"
+    "f11": 0x53,  # colRow "10,3"
+    "f10": 0x54,  # colRow "10,4"
+    "f9": 0x55,  # colRow "10,5"
+    "f8": 0x56,  # colRow "10,6"
+    "f7": 0x57,  # colRow "10,7"
+    # Column 11 — arrows + nav cluster
+    "right_arrow": 0x58,  # colRow "11,0"
+    "down_arrow": 0x59,  # colRow "11,1"
+    "left_arrow": 0x5A,  # colRow "11,2"
+    "page_up": 0x5B,  # colRow "11,3"
+    "home": 0x5C,  # colRow "11,4"
+    "insert": 0x5D,  # colRow "11,5"
+    "pause": 0x5E,  # colRow "11,6"
+    "scroll_lock": 0x5F,  # colRow "11,7"
+    # Column 12 — cursor cluster + media (no 12,3 — Yoda2 has no physical F12 key)
+    "web_forward": 0x60,  # colRow "12,0"
+    "up_arrow": 0x61,  # colRow "12,1"
+    "web_back": 0x62,  # colRow "12,2"
+    "print_screen": 0x64,  # colRow "12,4"
+    "mute": 0x65,  # colRow "12,5"
+    "vol_down": 0x66,  # colRow "12,6"
+    "vol_up": 0x67,  # colRow "12,7"
 }
 
 _YODA2_FN1_DEFAULTS: dict[str, str] = {
-    "w": "up_arrow",
-    "a": "left_arrow",
-    "s": "down_arrow",
-    "d": "right_arrow",
+    "left_arrow": "prev_track",
+    "down_arrow": "play_pause",
+    "right_arrow": "next_track",
+    "up_arrow": "stop",
     "escape": "shinobi_esc_fn",
+    "mute": "mute_fn",
+    "vol_down": "vol_down_fn",
+    "vol_up": "vol_up_fn",
 }
 
 _ANSI_DEFAULTS = LayoutDefaults(
-    fn_positions={"fn1": [0x00, 0x46]},  # left_control + mouse_middle
+    fn_positions={"fn1": [0x20, 0x46]},  # right_alt + mouse_middle
     fn1_defaults=_YODA2_FN1_DEFAULTS,
 )
 
