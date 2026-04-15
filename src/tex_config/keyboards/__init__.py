@@ -43,6 +43,7 @@ def register_keyboard(model: KeyboardModel) -> None:
 
 
 # Import keyboard modules to trigger registration
+from tex_config.keyboards import kodachi as _kodachi  # noqa: E402, F401
 from tex_config.keyboards import shinobi as _shinobi  # noqa: E402, F401
 from tex_config.keyboards import shura as _shura  # noqa: E402, F401
 from tex_config.keyboards import yoda2 as _yoda2  # noqa: E402, F401

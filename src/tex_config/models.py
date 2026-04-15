@@ -37,7 +37,7 @@ CoercedLayerDict = Annotated[
 
 LayerName = Literal["normal", "fn1", "fn2", "fn3"]
 FnLayerName = Literal["fn1", "fn2", "fn3"]
-KeyboardName = Literal["shinobi", "yoda2", "shura"]
+KeyboardName = Literal["kodachi", "shinobi", "yoda2", "shura"]
 LayoutName = Literal["ansi", "iso", "jis"]
 
 # Annotated types that embed enum info into the JSON Schema

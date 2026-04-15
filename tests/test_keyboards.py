@@ -222,3 +222,51 @@ class TestShuraModel:
 
     def test_matrix_key_count(self, shura: KeyboardModel) -> None:
         assert len(shura.matrix) == 69
+
+
+class TestKodachiModel:
+    @pytest.fixture()
+    def kodachi(self) -> KeyboardModel:
+        return KEYBOARDS["kodachi"]
+
+    def test_kodachi_registered(self) -> None:
+        assert "kodachi" in KEYBOARDS
+
+    def test_kodachi_supported_layouts(self, kodachi: KeyboardModel) -> None:
+        assert kodachi.supported_layouts == ["ansi"]
+
+    # Same matrix as Yoda2
+    def test_matrix_matches_yoda2_keys(self, kodachi: KeyboardModel) -> None:
+        yoda2 = KEYBOARDS["yoda2"]
+        assert set(kodachi.matrix.keys()) == set(yoda2.matrix.keys())
+
+    def test_matrix_matches_yoda2_positions(self, kodachi: KeyboardModel) -> None:
+        yoda2 = KEYBOARDS["yoda2"]
+        for key, pos in kodachi.matrix.items():
+            assert (
+                pos == yoda2.matrix[key]
+            ), f"{key}: {pos:#x} != {yoda2.matrix[key]:#x}"
+
+    def test_matrix_fn_key(self, kodachi: KeyboardModel) -> None:
+        assert kodachi.matrix["fn_key"] == 0x30
+
+    # FN1 positions differ from Yoda2
+    def test_fn1_positions(self, kodachi: KeyboardModel) -> None:
+        defaults = kodachi.get_defaults("ansi")
+        assert defaults.fn_positions["fn1"] == [0x30, 0x46]
+
+    def test_fn1_positions_differ_from_yoda2(self, kodachi: KeyboardModel) -> None:
+        yoda2_defaults = KEYBOARDS["yoda2"].get_defaults("ansi")
+        kodachi_defaults = kodachi.get_defaults("ansi")
+        assert (
+            kodachi_defaults.fn_positions["fn1"] != yoda2_defaults.fn_positions["fn1"]
+        )
+
+    # FN1 defaults same as Yoda2
+    def test_fn1_default_left_arrow(self, kodachi: KeyboardModel) -> None:
+        defaults = kodachi.get_defaults("ansi")
+        assert defaults.fn1_defaults["left_arrow"] == "prev_track"
+
+    def test_fn1_default_escape(self, kodachi: KeyboardModel) -> None:
+        defaults = kodachi.get_defaults("ansi")
+        assert defaults.fn1_defaults["escape"] == "shinobi_esc_fn"
