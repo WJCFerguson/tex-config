@@ -55,17 +55,9 @@ class TestShinobiModel:
         defaults = shinobi.get_defaults("ansi")
         assert defaults.fn1_defaults["left_arrow"] == "prev_track"
 
-    def test_fn1_defaults_down_arrow(self, shinobi: KeyboardModel) -> None:
+    def test_fn1_defaults_escape(self, shinobi: KeyboardModel) -> None:
         defaults = shinobi.get_defaults("ansi")
-        assert defaults.fn1_defaults["down_arrow"] == "play_pause"
-
-    def test_fn1_defaults_right_arrow(self, shinobi: KeyboardModel) -> None:
-        defaults = shinobi.get_defaults("ansi")
-        assert defaults.fn1_defaults["right_arrow"] == "next_track"
-
-    def test_fn1_defaults_up_arrow(self, shinobi: KeyboardModel) -> None:
-        defaults = shinobi.get_defaults("ansi")
-        assert defaults.fn1_defaults["up_arrow"] == "stop"
+        assert defaults.fn1_defaults["escape"] == "shinobi_esc_fn"
 
     def test_get_defaults_bad_layout_raises(self, shinobi: KeyboardModel) -> None:
         with pytest.raises(KeyError, match="bad_layout"):

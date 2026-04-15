@@ -8,11 +8,7 @@ import click
 import yaml
 from pydantic import ValidationError
 
-import tex_config.keyboards.shinobi  # noqa: F401, RUF100
-import tex_config.keyboards.shura  # noqa: F401, RUF100
-import tex_config.keyboards.yoda2  # noqa: F401
 from tex_config.binary import encode
-from tex_config.keyboards import KEYBOARDS
 from tex_config.models import Config
 from tex_config.resolver import resolve
 
@@ -46,16 +42,8 @@ def build(input_path: str, output_path: str) -> None:
     except ValidationError as e:
         click.echo(f"Config validation error:\n{e}", err=True)
         sys.exit(1)
-    except Exception as e:
+    except (OSError, yaml.YAMLError) as e:
         click.echo(f"Error reading config: {e}", err=True)
-        sys.exit(1)
-
-    if config.keyboard not in KEYBOARDS:
-        available = ", ".join(sorted(KEYBOARDS.keys()))
-        click.echo(
-            f"Unknown keyboard {config.keyboard!r}. Available: {available}",
-            err=True,
-        )
         sys.exit(1)
 
     try:

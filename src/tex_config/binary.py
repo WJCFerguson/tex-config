@@ -6,7 +6,7 @@ import struct
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from tex_config.resolver import ResolvedConfig, ResolvedProfile
+    from tex_config.resolver import ResolvedConfig, ResolvedMacroStep, ResolvedProfile
 
 MAGIC = b"CYFI"
 RECORD_SIZE = 8
@@ -97,13 +97,10 @@ def _encode_profile(profile: ResolvedProfile) -> bytearray:
     return data
 
 
-def _encode_macro_slot(steps: list[object]) -> bytearray:
+def _encode_macro_slot(steps: list[ResolvedMacroStep]) -> bytearray:
     """Encode a single 640-byte macro slot."""
-    from tex_config.resolver import ResolvedMacroStep
-
     data = bytearray()
     for step in steps:
-        assert isinstance(step, ResolvedMacroStep)
         op = 0x3C if step.press else 0x5C
         data.extend(struct.pack("<BBH", step.keycode, op, step.delay_ms))
 
@@ -176,7 +173,7 @@ def encode(resolved: ResolvedConfig) -> bytes:
 
     # Macro data
     for macro_num, _prof_num, _offset in macro_offsets:
-        result.extend(_encode_macro_slot(list(resolved.macros[macro_num])))
+        result.extend(_encode_macro_slot(resolved.macros[macro_num]))
 
     # Pad with 0xFF to total file size
     if len(result) < total_bytes:

@@ -21,17 +21,17 @@ class TestProfileConfig:
         cfg = Config(
             keyboard="shinobi",
             profiles={
-                "profile_1": ProfileConfig(layers={"normal": {"esc": "caps_lock"}})
+                "profile_1": ProfileConfig(layers={"normal": {"escape": "capslock"}})
             },
         )
-        assert cfg.profiles["profile_1"].layers["normal"]["esc"] == "caps_lock"
+        assert cfg.profiles["profile_1"].layers["normal"]["escape"] == "capslock"
 
     def test_config_with_fn_keys(self) -> None:
         cfg = Config(
             keyboard="shinobi",
-            profiles={"profile_1": ProfileConfig(fn_keys={"fn1": ["left_ctrl"]})},
+            profiles={"profile_1": ProfileConfig(fn_keys={"fn1": ["left_control"]})},
         )
-        assert cfg.profiles["profile_1"].fn_keys["fn1"] == ["left_ctrl"]
+        assert cfg.profiles["profile_1"].fn_keys["fn1"] == ["left_control"]
 
     def test_invalid_profile_key_profile0(self) -> None:
         with pytest.raises(ValidationError, match="Invalid profile key"):
@@ -122,12 +122,12 @@ class TestYamlAndSchema:
         raw = yaml.safe_load(
             """\
 keyboard: shinobi
-layout: iso
+layout: ansi
 profiles:
   profile_1:
     layers:
       normal:
-        esc: caps_lock
+        escape: capslock
 macros:
   macro_1:
     text: hello
@@ -135,8 +135,8 @@ macros:
         )
         cfg = Config(**raw)
         assert cfg.keyboard == "shinobi"
-        assert cfg.layout == "iso"
-        assert cfg.profiles["profile_1"].layers["normal"]["esc"] == "caps_lock"
+        assert cfg.layout == "ansi"
+        assert cfg.profiles["profile_1"].layers["normal"]["escape"] == "capslock"
         assert cfg.macros["macro_1"].text == "hello"
 
     def test_model_json_schema(self) -> None:

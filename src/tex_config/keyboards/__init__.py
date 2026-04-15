@@ -11,7 +11,7 @@ class LayoutDefaults:
         {(key_name, layer_name): target_key_name}
     fn_positions: default FN key matrix positions
         {"fn1": [pos1, pos2], ...}
-    fn1_defaults: default FN1 layer bindings {source_name: target_name}
+    fn1_defaults: factory FN1 layer bindings {source_name: target_name}
     """
 
     key_assignments: dict[tuple[str, str], str] = field(default_factory=dict)

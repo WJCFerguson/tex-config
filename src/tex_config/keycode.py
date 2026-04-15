@@ -155,7 +155,7 @@ KEYCODES: dict[str, int] = {
     "mouse_left": 200,  # G9 — trackpoint left mouse
     "mouse_middle": 201,  # G10 — trackpoint middle mouse
     "mouse_right": 202,  # G11 — trackpoint right mouse
-    "g12": 203,
+    "fn_key": 203,  # G12 — TEX dedicated FN key
     "g13": 204,
     "g14": 205,
     "g15": 206,
@@ -207,6 +207,11 @@ KEYCODES: dict[str, int] = {
     "web_favorite": 253,
     # Disable
     "disable": 255,
+    # TEX proprietary (firmware-specific, not USB HID)
+    "mute_fn": 394,
+    "vol_down_fn": 395,
+    "vol_up_fn": 396,
+    "shinobi_esc_fn": 397,
 }
 
 # Macro target names — these are not real HID codes.

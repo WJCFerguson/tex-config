@@ -2,7 +2,6 @@
 
 import pytest
 
-import tex_config.keyboards.shinobi  # noqa: F401
 from tex_config.keycode import name_to_code
 from tex_config.models import Config, MacroConfig, MacroStep, ProfileConfig
 from tex_config.resolver import (

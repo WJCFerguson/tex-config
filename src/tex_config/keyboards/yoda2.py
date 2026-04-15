@@ -20,7 +20,7 @@ YODA2_MATRIX: dict[str, int] = {
     "n": 0x09,  # colRow "1,1"
     "m": 0x11,  # colRow "2,1"
     "comma": 0x19,  # colRow "3,1"
-    "period": 0x21,  # colRow "4,1"
+    "dot": 0x21,  # colRow "4,1"
     "slash": 0x29,  # colRow "5,1"
     "right_shift": 0x31,  # colRow "6,1"
     # Row 2
@@ -87,7 +87,7 @@ _YODA2_FN1_DEFAULTS: dict[str, str] = {
     "a": "left_arrow",
     "s": "down_arrow",
     "d": "right_arrow",
-    "escape": "shinobi_esc_fn",  # hexFn=397 (TEX special)
+    "escape": "shinobi_esc_fn",
 }
 
 _ANSI_DEFAULTS = LayoutDefaults(

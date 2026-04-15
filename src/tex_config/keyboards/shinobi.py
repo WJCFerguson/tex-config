@@ -21,7 +21,7 @@ SHINOBI_MATRIX: dict[str, int] = {
     "n": 0x09,  # colRow "1,1"
     "m": 0x11,  # colRow "2,1"
     "comma": 0x19,  # colRow "3,1"
-    "period": 0x21,  # colRow "4,1"
+    "dot": 0x21,  # colRow "4,1"
     "slash": 0x29,  # colRow "5,1"
     "right_shift": 0x31,  # colRow "6,1"
     # Row 2
@@ -114,14 +114,14 @@ SHINOBI_MATRIX: dict[str, int] = {
 }
 
 _SHINOBI_FN1_DEFAULTS: dict[str, str] = {
-    "left_arrow": "prev_track",  # hexFn=242
-    "down_arrow": "play_pause",  # hexFn=240
-    "right_arrow": "next_track",  # hexFn=243
-    "up_arrow": "stop",  # hexFn=241
-    "escape": "shinobi_esc_fn",  # hexFn=397 (TEX special)
-    "mute": "mute_fn",  # hexFn=394
-    "vol_down": "vol_down_fn",  # hexFn=395
-    "vol_up": "vol_up_fn",  # hexFn=396
+    "left_arrow": "prev_track",
+    "down_arrow": "play_pause",
+    "right_arrow": "next_track",
+    "up_arrow": "stop",
+    "escape": "shinobi_esc_fn",
+    "mute": "mute_fn",
+    "vol_down": "vol_down_fn",
+    "vol_up": "vol_up_fn",
 }
 
 _ANSI_DEFAULTS = LayoutDefaults(

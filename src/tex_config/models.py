@@ -9,8 +9,10 @@ from tex_config.keycode import KEYCODES, MACRO_NAMES
 
 # All valid key names: regular keys + macro targets
 _ALL_KEY_NAMES = sorted(KEYCODES.keys()) + sorted(MACRO_NAMES.keys())
+_ALL_KEY_SET = set(KEYCODES.keys()) | set(MACRO_NAMES.keys())
 # Source keys (what you remap FROM) — only regular keys, not macro targets
 _SOURCE_KEY_NAMES = sorted(KEYCODES.keys())
+_SOURCE_KEY_SET = set(KEYCODES.keys())
 
 
 def _coerce_layer_keys(v: object) -> object:
@@ -172,6 +174,20 @@ class ProfileConfig(BaseModel):
                 raise ValueError(
                     f"Maximum 4 FN keys per layer, got {len(keys)} for {name}"
                 )
+        for layer_name, remaps in self.layers.items():
+            for source, target in remaps.items():
+                if source not in _SOURCE_KEY_SET:
+                    raise ValueError(
+                        f"Unknown source key {source!r} in layer {layer_name!r}"
+                    )
+                if target not in _ALL_KEY_SET:
+                    raise ValueError(
+                        f"Unknown target key {target!r} in layer {layer_name!r}"
+                    )
+        for _fn_name, fn_key_list in self.fn_keys.items():
+            for key in fn_key_list:
+                if key not in _SOURCE_KEY_SET:
+                    raise ValueError(f"Unknown FN key {key!r} in {_fn_name!r}")
         return self
 
 
