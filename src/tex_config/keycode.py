@@ -109,6 +109,9 @@ KEYCODES: dict[str, int] = {
     "num_9": 97,
     "num_0": 98,
     "num_dot": 99,
+    # International keys (ISO)
+    "non_us_hash": 50,  # CODE42 — ISO # key
+    "non_us_backslash": 100,  # CODE45 — ISO <> key next to left shift
     # Misc
     "application": 101,
     "power": 102,
@@ -126,6 +129,12 @@ KEYCODES: dict[str, int] = {
     "f22": 113,
     "f23": 114,
     "f24": 115,
+    # International keys (JIS)
+    "international1": 135,  # CODE56 — JIS Ro (backslash/underscore)
+    "international2": 136,  # CODE133 — JIS Katakana/Hiragana
+    "international3": 137,  # CODE14 — JIS Yen/Pipe
+    "international4": 138,  # CODE132 — JIS Henkan
+    "international5": 139,  # CODE131 — JIS Muhenkan
     # Mouse keys
     "mouse_key1": 176,
     "mouse_key2": 177,
