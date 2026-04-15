@@ -43,9 +43,7 @@ class TestSchemaCommand:
 
 
 class TestBuildCommand:
-    def test_build_command_produces_tex_file(
-        self, tmp_path: Path
-    ) -> None:
+    def test_build_command_produces_tex_file(self, tmp_path: Path) -> None:
         cfg_path = tmp_path / "config.yaml"
         cfg_path.write_text(yaml.dump(_minimal_config()))
         out_path = tmp_path / "output.tex"
@@ -60,9 +58,7 @@ class TestBuildCommand:
         data = out_path.read_bytes()
         assert data[:4] == b"CYFI"
 
-    def test_build_command_invalid_config(
-        self, tmp_path: Path
-    ) -> None:
+    def test_build_command_invalid_config(self, tmp_path: Path) -> None:
         cfg_path = tmp_path / "bad.yaml"
         bad_cfg = {"keyboard": "nonexistent_board", "layout": "ansi"}
         cfg_path.write_text(yaml.dump(bad_cfg))
@@ -76,9 +72,7 @@ class TestBuildCommand:
 
         assert result.exit_code != 0
 
-    def test_build_command_missing_input(
-        self, tmp_path: Path
-    ) -> None:
+    def test_build_command_missing_input(self, tmp_path: Path) -> None:
         out_path = tmp_path / "output.tex"
 
         runner = CliRunner()

@@ -35,7 +35,8 @@ class TestShinobiModel:
         assert shinobi.matrix["a"] == 0x34
 
     def test_get_defaults_ansi_returns_layout_defaults(
-        self, shinobi: KeyboardModel,
+        self,
+        shinobi: KeyboardModel,
     ) -> None:
         defaults = shinobi.get_defaults("ansi")
         assert isinstance(defaults, LayoutDefaults)
@@ -45,7 +46,8 @@ class TestShinobiModel:
         assert defaults.fn_positions
 
     def test_fn1_positions_profile1_has_two_entries(
-        self, shinobi: KeyboardModel,
+        self,
+        shinobi: KeyboardModel,
     ) -> None:
         defaults = shinobi.get_defaults("ansi")
         assert len(defaults.fn_positions[1]["fn1"]) >= 2

@@ -57,9 +57,7 @@ class TestProfileConfig:
         with pytest.raises(ValidationError, match="Maximum 4 FN keys"):
             Config(
                 keyboard="shinobi",
-                profiles={
-                    1: ProfileConfig(fn_keys={"fn1": ["a", "b", "c", "d", "e"]})
-                },
+                profiles={1: ProfileConfig(fn_keys={"fn1": ["a", "b", "c", "d", "e"]})},
             )
 
 

@@ -37,3 +37,8 @@ plugins = ["pydantic.mypy"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/tex_config"]
+
+[dependency-groups]
+dev = [
+    "types-pyyaml>=6.0.12.20260408",
+]

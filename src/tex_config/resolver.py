@@ -38,25 +38,49 @@ def _expand_macro_text(text: str, delay_ms: int) -> list[ResolvedMacroStep]:
         keycode = name_to_code(key_name)
         if needs_shift:
             shift_code = name_to_code("left_shift")
-            steps.append(ResolvedMacroStep(
-                keycode=shift_code, press=True, delay_ms=delay_ms,
-            ))
-            steps.append(ResolvedMacroStep(
-                keycode=keycode, press=True, delay_ms=delay_ms,
-            ))
-            steps.append(ResolvedMacroStep(
-                keycode=keycode, press=False, delay_ms=delay_ms,
-            ))
-            steps.append(ResolvedMacroStep(
-                keycode=shift_code, press=False, delay_ms=delay_ms,
-            ))
+            steps.append(
+                ResolvedMacroStep(
+                    keycode=shift_code,
+                    press=True,
+                    delay_ms=delay_ms,
+                )
+            )
+            steps.append(
+                ResolvedMacroStep(
+                    keycode=keycode,
+                    press=True,
+                    delay_ms=delay_ms,
+                )
+            )
+            steps.append(
+                ResolvedMacroStep(
+                    keycode=keycode,
+                    press=False,
+                    delay_ms=delay_ms,
+                )
+            )
+            steps.append(
+                ResolvedMacroStep(
+                    keycode=shift_code,
+                    press=False,
+                    delay_ms=delay_ms,
+                )
+            )
         else:
-            steps.append(ResolvedMacroStep(
-                keycode=keycode, press=True, delay_ms=delay_ms,
-            ))
-            steps.append(ResolvedMacroStep(
-                keycode=keycode, press=False, delay_ms=delay_ms,
-            ))
+            steps.append(
+                ResolvedMacroStep(
+                    keycode=keycode,
+                    press=True,
+                    delay_ms=delay_ms,
+                )
+            )
+            steps.append(
+                ResolvedMacroStep(
+                    keycode=keycode,
+                    press=False,
+                    delay_ms=delay_ms,
+                )
+            )
     return steps
 
 
@@ -67,14 +91,20 @@ def _resolve_macro(macro: MacroConfig) -> list[ResolvedMacroStep]:
     steps: list[ResolvedMacroStep] = []
     for step in macro.steps:
         if step.press is not None:
-            steps.append(ResolvedMacroStep(
-                keycode=name_to_code(step.press), press=True, delay_ms=step.delay_ms
-            ))
+            steps.append(
+                ResolvedMacroStep(
+                    keycode=name_to_code(step.press), press=True, delay_ms=step.delay_ms
+                )
+            )
         else:
             assert step.release is not None
-            steps.append(ResolvedMacroStep(
-                keycode=name_to_code(step.release), press=False, delay_ms=step.delay_ms
-            ))
+            steps.append(
+                ResolvedMacroStep(
+                    keycode=name_to_code(step.release),
+                    press=False,
+                    delay_ms=step.delay_ms,
+                )
+            )
     return steps
 
 

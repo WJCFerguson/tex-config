@@ -44,8 +44,14 @@ def _encode_profile(profile: ResolvedProfile) -> bytearray:
         data.extend(
             struct.pack(
                 "BBBB BBBB",
-                0x02, layer_code, count, 0x00,
-                pos_bytes[0], pos_bytes[1], pos_bytes[2], pos_bytes[3],
+                0x02,
+                layer_code,
+                count,
+                0x00,
+                pos_bytes[0],
+                pos_bytes[1],
+                pos_bytes[2],
+                pos_bytes[3],
             )
         )
 
@@ -73,7 +79,7 @@ def _encode_macro_slot(steps: list[object]) -> bytearray:
 
     # Pad to MACRO_SLOT_SIZE
     if len(data) < MACRO_SLOT_SIZE:
-        data.extend(b"\xFF" * (MACRO_SLOT_SIZE - len(data)))
+        data.extend(b"\xff" * (MACRO_SLOT_SIZE - len(data)))
 
     return data
 
@@ -141,6 +147,6 @@ def encode(resolved: ResolvedConfig) -> bytes:
 
     # Pad with 0xFF to total file size
     if len(result) < total_bytes:
-        result.extend(b"\xFF" * (total_bytes - len(result)))
+        result.extend(b"\xff" * (total_bytes - len(result)))
 
     return bytes(result)

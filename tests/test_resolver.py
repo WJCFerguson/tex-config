@@ -62,9 +62,7 @@ class TestKeyRemap:
             keyboard="shinobi",
             layout="ansi",
             profiles={
-                1: ProfileConfig(
-                    layers={"normal": {"capslock": "left_control"}}
-                )
+                1: ProfileConfig(layers={"normal": {"capslock": "left_control"}})
             },
         )
         result = resolve(cfg)
@@ -75,11 +73,7 @@ class TestKeyRemap:
         cfg = Config(
             keyboard="shinobi",
             layout="ansi",
-            profiles={
-                1: ProfileConfig(
-                    layers={"fn1": {"escape": "grave"}}
-                )
-            },
+            profiles={1: ProfileConfig(layers={"fn1": {"escape": "grave"}})},
         )
         result = resolve(cfg)
         # escape=0x29, grave=0x35, fn1 layer=1
@@ -93,11 +87,7 @@ class TestFnKeysOverride:
         cfg = Config(
             keyboard="shinobi",
             layout="ansi",
-            profiles={
-                1: ProfileConfig(
-                    fn_keys={"fn1": ["capslock", "right_control"]}
-                )
-            },
+            profiles={1: ProfileConfig(fn_keys={"fn1": ["capslock", "right_control"]})},
         )
         result = resolve(cfg)
         # Should use matrix positions, not defaults
@@ -196,9 +186,7 @@ class TestUnspecifiedProfiles:
             keyboard="shinobi",
             layout="ansi",
             profiles={
-                1: ProfileConfig(
-                    layers={"normal": {"capslock": "left_control"}}
-                )
+                1: ProfileConfig(layers={"normal": {"capslock": "left_control"}})
             },
         )
         result = resolve(cfg)

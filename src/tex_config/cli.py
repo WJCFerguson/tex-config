@@ -53,8 +53,7 @@ def build(input_path: str, output_path: str) -> None:
     if config.keyboard not in KEYBOARDS:
         available = ", ".join(sorted(KEYBOARDS.keys()))
         click.echo(
-            f"Unknown keyboard {config.keyboard!r}. "
-            f"Available: {available}",
+            f"Unknown keyboard {config.keyboard!r}. Available: {available}",
             err=True,
         )
         sys.exit(1)
@@ -81,7 +80,5 @@ def build(input_path: str, output_path: str) -> None:
 def schema(output_path: str) -> None:
     """Export JSON Schema for config files."""
     schema_dict = Config.model_json_schema()
-    Path(output_path).write_text(
-        json.dumps(schema_dict, indent=2) + "\n"
-    )
+    Path(output_path).write_text(json.dumps(schema_dict, indent=2) + "\n")
     click.echo(f"Schema written to {output_path}")
