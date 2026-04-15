@@ -231,6 +231,18 @@ The tool reverse-engineers the `.TEX` binary format (CYFI) used by TEX keyboard 
 
 Binary format details are documented in [`docs/specs/2026-04-15-tex-config-design.md`](docs/specs/2026-04-15-tex-config-design.md).
 
+## Acknowledgements
+
+[garzoc/tex_yoda_2_configurator](https://github.com/garzoc/tex_yoda_2_configurator) independently reverse-engineered the same binary format and provided valuable cross-references for verifying matrix positions and key declarations across all three keyboard models.
+
+| | tex_yoda_2_configurator | tex-config |
+|---|---|---|
+| Config format | Python API calls | Declarative YAML |
+| Binary encoding | Full-key (all keys emitted) | Delta-only (changed keys only) |
+| Macro support | Partial | Full (including text shorthand) |
+| Validation | None | Pydantic with JSON Schema export |
+| Keyboards | Shinobi, Yoda2, Shura | Shinobi, Yoda2, Shura |
+
 ## License
 
 [GPLv3](LICENSE)
