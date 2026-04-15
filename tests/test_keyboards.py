@@ -65,6 +65,22 @@ class TestShinobiModel:
         defaults = shinobi.get_defaults("ansi")
         assert defaults.fn1_defaults["escape"] == "shinobi_esc_fn"
 
+    # ISO/JIS matrix positions
+    def test_matrix_non_us_backslash(self, shinobi: KeyboardModel) -> None:
+        assert shinobi.matrix["non_us_backslash"] == 0x1A  # colRow "3,2" — ISO key
+
+    def test_matrix_international1(self, shinobi: KeyboardModel) -> None:
+        assert shinobi.matrix["international1"] == 0x39  # colRow "7,1" — JIS Ro
+
+    def test_matrix_international3(self, shinobi: KeyboardModel) -> None:
+        assert shinobi.matrix["international3"] == 0x2E  # colRow "5,6" — JIS Yen
+
+    def test_matrix_international5(self, shinobi: KeyboardModel) -> None:
+        assert shinobi.matrix["international5"] == 0x6F  # colRow "13,7" — JIS Muhenkan
+
+    def test_matrix_international2(self, shinobi: KeyboardModel) -> None:
+        assert shinobi.matrix["international2"] == 0x6E  # colRow "13,6" — JIS Katakana
+
     def test_get_defaults_bad_layout_raises(self, shinobi: KeyboardModel) -> None:
         with pytest.raises(KeyError, match="bad_layout"):
             shinobi.get_defaults("bad_layout")
