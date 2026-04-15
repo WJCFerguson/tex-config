@@ -28,6 +28,42 @@ def _encode_profile(profile: ResolvedProfile) -> bytearray:
     # Preamble
     data.extend(b"\x02\x20\x00\x00\x00\x00\x00\x00")
 
+    # Macro binding records (0x0218): sorted by (macro_index, layer, keycode)
+
+    for mb in sorted(
+        profile.macro_bindings,
+        key=lambda b: (b.macro_index, b.layer_index, b.source_keycode),
+    ):
+        # Format: 02 18 MI 00 KK LL 01 00
+        # MI = macro index (0-based), KK = keycode, LL = 0x3C + layer_index
+        data.extend(
+            struct.pack(
+                "BBBB BBBB",
+                0x02,
+                0x18,
+                mb.macro_index,
+                0x00,
+                mb.source_keycode,
+                0x3C + mb.layer_index,
+                0x01,
+                0x00,
+            ),
+        )
+        # For FN layer bindings, also emit a disable record on that layer
+        if mb.layer_index > 0:
+            data.extend(
+                struct.pack(
+                    "<BBBB HBB",
+                    0x02,
+                    0x20,
+                    mb.source_keycode,
+                    mb.layer_index,
+                    0xFF,
+                    0x00,
+                    0x00,
+                ),
+            )
+
     # Key mapping records, sorted by (source_keycode, layer)
     for (src, layer), target in sorted(profile.key_changes.items()):
         data.extend(
@@ -66,15 +102,12 @@ def _encode_macro_slot(steps: list[object]) -> bytearray:
     from tex_config.resolver import ResolvedMacroStep
 
     data = bytearray()
-    for i, step in enumerate(steps):
+    for step in steps:
         assert isinstance(step, ResolvedMacroStep)
-        if i > 0:
-            data.extend(b"\x80\x00")  # separator
         op = 0x3C if step.press else 0x5C
         data.extend(struct.pack("<BBH", step.keycode, op, step.delay_ms))
 
     # Terminator: keycode=0, op=0xFC, delay=200
-    data.extend(b"\x80\x00")  # separator before terminator
     data.extend(struct.pack("<BBH", 0x00, 0xFC, 200))
 
     # Pad to MACRO_SLOT_SIZE

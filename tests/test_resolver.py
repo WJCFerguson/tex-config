@@ -6,6 +6,7 @@ import tex_config.keyboards.shinobi  # noqa: F401
 from tex_config.keycode import name_to_code
 from tex_config.models import Config, MacroConfig, MacroStep, ProfileConfig
 from tex_config.resolver import (
+    ResolvedMacroBinding,
     ResolvedMacroStep,
     resolve,
 )
@@ -176,6 +177,44 @@ class TestMacroExplicitSteps:
             ResolvedMacroStep(keycode=c, press=False, delay_ms=10),
             ResolvedMacroStep(keycode=ctrl, press=False, delay_ms=10),
         ]
+
+
+class TestMacroKeyBinding:
+    """Keys can be bound to macros using macro_N target names."""
+
+    def test_macro_binding_on_normal_layer(self) -> None:
+        cfg = Config(
+            keyboard="shinobi",
+            layout="ansi",
+            profiles={
+                1: ProfileConfig(layers={"normal": {"s": "macro_1"}}),
+            },
+            macros={1: MacroConfig(text="a")},
+        )
+        result = resolve(cfg)
+        p1 = result.profiles[0]
+        # Should NOT be in key_changes
+        assert (0x16, 0) not in p1.key_changes
+        # Should be in macro_bindings
+        assert len(p1.macro_bindings) == 1
+        assert p1.macro_bindings[0] == ResolvedMacroBinding(
+            source_keycode=0x16, layer_index=0, macro_index=0
+        )
+
+    def test_macro_binding_on_fn1_layer(self) -> None:
+        cfg = Config(
+            keyboard="shinobi",
+            layout="ansi",
+            profiles={
+                1: ProfileConfig(layers={"fn1": {"d": "macro_2"}}),
+            },
+            macros={2: MacroConfig(text="b")},
+        )
+        result = resolve(cfg)
+        p1 = result.profiles[0]
+        assert p1.macro_bindings[0] == ResolvedMacroBinding(
+            source_keycode=0x07, layer_index=1, macro_index=1
+        )
 
 
 class TestUnspecifiedProfiles:

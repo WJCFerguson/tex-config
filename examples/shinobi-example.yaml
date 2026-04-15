@@ -29,6 +29,13 @@ profiles:
     fn_keys:
       fn1: [right_alt, mouse_middle]
 
+  2:
+    layers:
+      fn1:
+        # Bind FN1+F1 and FN1+F2 to macros
+        f1: macro_1
+        f2: macro_2
+
 macros:
   1:
     text: "Hello, World!"

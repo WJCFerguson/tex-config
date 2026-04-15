@@ -209,6 +209,26 @@ KEYCODES: dict[str, int] = {
     "disable": 255,
 }
 
+# Macro target names — these are not real HID codes.
+# They are sentinel values used in config files to bind a key to a macro.
+# The resolver detects these and produces macro binding records instead of
+# regular key changes.
+MACRO_NAMES: dict[str, int] = {f"macro_{i}": i for i in range(1, 13)}
+
+
+def is_macro_target(name: str) -> bool:
+    """Check whether a key name is a macro target (macro_1 through macro_12)."""
+    return name in MACRO_NAMES
+
+
+def macro_index(name: str) -> int:
+    """Return the 0-based macro index for a macro target name.
+
+    Raises KeyError if the name is not a macro target.
+    """
+    return MACRO_NAMES[name] - 1
+
+
 # Reverse lookup: code -> name
 _CODE_TO_NAME: dict[int, str] = {code: name for name, code in KEYCODES.items()}
 
@@ -230,8 +250,8 @@ def code_to_name(code: int) -> str:
 
 
 def is_valid_key_name(name: str) -> bool:
-    """Check whether *name* exists in the keycode registry."""
-    return name in KEYCODES
+    """Check whether *name* is a valid key name (including macro targets)."""
+    return name in KEYCODES or name in MACRO_NAMES
 
 
 # US ANSI layout: character -> (key_name, needs_shift)

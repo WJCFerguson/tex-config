@@ -3,7 +3,7 @@
 from dataclasses import dataclass, field
 
 from tex_config.keyboards import KEYBOARDS
-from tex_config.keycode import char_to_key, name_to_code
+from tex_config.keycode import char_to_key, is_macro_target, macro_index, name_to_code
 from tex_config.models import Config, MacroConfig
 
 LAYER_INDEX = {"normal": 0, "fn1": 1, "fn2": 2, "fn3": 3}
@@ -16,12 +16,23 @@ class ResolvedMacroStep:
     delay_ms: int
 
 
+@dataclass(frozen=True)
+class ResolvedMacroBinding:
+    """A key bound to a macro instead of a regular keycode."""
+
+    source_keycode: int
+    layer_index: int
+    macro_index: int  # 0-based
+
+
 @dataclass
 class ResolvedProfile:
     # {(source_keycode, layer_index): target_keycode}
     key_changes: dict[tuple[int, int], int] = field(default_factory=dict)
     # {"fn1": [matrix_pos_byte, ...]}
     fn_positions: dict[str, list[int]] = field(default_factory=dict)
+    # Macro key bindings
+    macro_bindings: list[ResolvedMacroBinding] = field(default_factory=list)
 
 
 @dataclass
@@ -122,8 +133,17 @@ def resolve(config: Config) -> ResolvedConfig:
                 layer_idx = LAYER_INDEX[layer_name]
                 for source_name, target_name in remaps.items():
                     src = name_to_code(source_name)
-                    tgt = name_to_code(target_name)
-                    rp.key_changes[(src, layer_idx)] = tgt
+                    if is_macro_target(target_name):
+                        rp.macro_bindings.append(
+                            ResolvedMacroBinding(
+                                source_keycode=src,
+                                layer_index=layer_idx,
+                                macro_index=macro_index(target_name),
+                            )
+                        )
+                    else:
+                        tgt = name_to_code(target_name)
+                        rp.key_changes[(src, layer_idx)] = tgt
             for fn_name, key_names in profile_config.fn_keys.items():
                 rp.fn_positions[fn_name] = [model.matrix[k] for k in key_names]
 
