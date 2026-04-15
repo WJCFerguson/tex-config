@@ -154,9 +154,71 @@ class TestShuraModel:
     def test_shura_supported_layouts(self, shura: KeyboardModel) -> None:
         assert shura.supported_layouts == ["ansi"]
 
-    def test_shura_has_matrix(self, shura: KeyboardModel) -> None:
-        assert shura.matrix["right_control"] == 0x40
+    # Bottom row corrections
+    def test_matrix_spacebar(self, shura: KeyboardModel) -> None:
+        assert shura.matrix["spacebar"] == 0x20  # colRow "4,0"
 
-    def test_shura_no_mouse_buttons(self, shura: KeyboardModel) -> None:
-        assert "mouse_left" not in shura.matrix
-        assert "mouse_right" not in shura.matrix
+    def test_matrix_right_alt(self, shura: KeyboardModel) -> None:
+        assert shura.matrix["right_alt"] == 0x30  # colRow "6,0"
+
+    def test_matrix_right_win(self, shura: KeyboardModel) -> None:
+        assert shura.matrix["right_win"] == 0x38  # colRow "7,0"
+
+    def test_matrix_right_control(self, shura: KeyboardModel) -> None:
+        assert shura.matrix["right_control"] == 0x40  # colRow "8,0"
+
+    # Arrow key corrections
+    def test_matrix_left_arrow(self, shura: KeyboardModel) -> None:
+        assert shura.matrix["left_arrow"] == 0x4A  # colRow "9,2"
+
+    def test_matrix_down_arrow(self, shura: KeyboardModel) -> None:
+        assert shura.matrix["down_arrow"] == 0x4B  # colRow "9,3"
+
+    def test_matrix_right_arrow(self, shura: KeyboardModel) -> None:
+        assert shura.matrix["right_arrow"] == 0x49  # colRow "9,1"
+
+    def test_matrix_up_arrow(self, shura: KeyboardModel) -> None:
+        assert shura.matrix["up_arrow"] == 0x4C  # colRow "9,4"
+
+    # Mouse buttons (now present)
+    def test_matrix_mouse_left(self, shura: KeyboardModel) -> None:
+        assert shura.matrix["mouse_left"] == 0x47  # colRow "8,7"
+
+    def test_matrix_mouse_middle(self, shura: KeyboardModel) -> None:
+        assert shura.matrix["mouse_middle"] == 0x46  # colRow "8,6"
+
+    def test_matrix_mouse_right(self, shura: KeyboardModel) -> None:
+        assert shura.matrix["mouse_right"] == 0x45  # colRow "8,5"
+
+    # FN1 position — capslock + mouse_middle
+    def test_fn1_positions(self, shura: KeyboardModel) -> None:
+        defaults = shura.get_defaults("ansi")
+        assert defaults.fn_positions["fn1"] == [0x2C, 0x46]
+
+    # FN1 defaults
+    def test_fn1_default_escape_to_grave(self, shura: KeyboardModel) -> None:
+        defaults = shura.get_defaults("ansi")
+        assert defaults.fn1_defaults["escape"] == "grave"
+
+    def test_fn1_default_1_to_f1(self, shura: KeyboardModel) -> None:
+        defaults = shura.get_defaults("ansi")
+        assert defaults.fn1_defaults["1"] == "f1"
+
+    def test_fn1_default_tab_to_capslock(self, shura: KeyboardModel) -> None:
+        defaults = shura.get_defaults("ansi")
+        assert defaults.fn1_defaults["tab"] == "capslock"
+
+    def test_fn1_default_backspace_to_delete(self, shura: KeyboardModel) -> None:
+        defaults = shura.get_defaults("ansi")
+        assert defaults.fn1_defaults["backspace"] == "delete"
+
+    def test_fn1_default_left_arrow_to_home(self, shura: KeyboardModel) -> None:
+        defaults = shura.get_defaults("ansi")
+        assert defaults.fn1_defaults["left_arrow"] == "home"
+
+    def test_fn1_default_up_arrow_to_page_up(self, shura: KeyboardModel) -> None:
+        defaults = shura.get_defaults("ansi")
+        assert defaults.fn1_defaults["up_arrow"] == "page_up"
+
+    def test_matrix_key_count(self, shura: KeyboardModel) -> None:
+        assert len(shura.matrix) == 69
