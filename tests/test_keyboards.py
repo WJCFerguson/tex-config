@@ -69,3 +69,39 @@ class TestShinobiModel:
     def test_get_defaults_bad_layout_raises(self, shinobi: KeyboardModel) -> None:
         with pytest.raises(KeyError, match="bad_layout"):
             shinobi.get_defaults("bad_layout")
+
+
+class TestYoda2Model:
+    @pytest.fixture()
+    def yoda2(self) -> KeyboardModel:
+        return KEYBOARDS["yoda2"]
+
+    def test_yoda2_registered(self) -> None:
+        assert "yoda2" in KEYBOARDS
+
+    def test_yoda2_supported_layouts(self, yoda2: KeyboardModel) -> None:
+        assert yoda2.supported_layouts == ["ansi"]
+
+    def test_yoda2_has_matrix(self, yoda2: KeyboardModel) -> None:
+        assert yoda2.matrix["a"] == 0x34
+        assert yoda2.matrix["spacebar"] == 0x18
+        assert yoda2.matrix["grave"] == 0x2E
+
+
+class TestShuraModel:
+    @pytest.fixture()
+    def shura(self) -> KeyboardModel:
+        return KEYBOARDS["shura"]
+
+    def test_shura_registered(self) -> None:
+        assert "shura" in KEYBOARDS
+
+    def test_shura_supported_layouts(self, shura: KeyboardModel) -> None:
+        assert shura.supported_layouts == ["ansi"]
+
+    def test_shura_has_matrix(self, shura: KeyboardModel) -> None:
+        assert shura.matrix["right_control"] == 0x40
+
+    def test_shura_no_mouse_buttons(self, shura: KeyboardModel) -> None:
+        assert "mouse_left" not in shura.matrix
+        assert "mouse_right" not in shura.matrix

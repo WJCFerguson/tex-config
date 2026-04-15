@@ -8,7 +8,9 @@ import click
 import yaml
 from pydantic import ValidationError
 
-import tex_config.keyboards.shinobi  # noqa: F401
+import tex_config.keyboards.shinobi  # noqa: F401, RUF100
+import tex_config.keyboards.shura  # noqa: F401, RUF100
+import tex_config.keyboards.yoda2  # noqa: F401
 from tex_config.binary import encode
 from tex_config.keyboards import KEYBOARDS
 from tex_config.models import Config
