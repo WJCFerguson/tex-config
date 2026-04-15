@@ -13,20 +13,24 @@ _ALL_KEY_NAMES = sorted(KEYCODES.keys()) + sorted(MACRO_NAMES.keys())
 _SOURCE_KEY_NAMES = sorted(KEYCODES.keys())
 
 
-def _coerce_str_keys(v: object) -> object:
-    """Coerce dict keys to str — YAML parses bare digits as int."""
+def _coerce_layer_keys(v: object) -> object:
+    """Coerce layer dict keys to str — YAML parses bare digit key names as int."""
     if isinstance(v, dict):
         return {
-            str(k): (_coerce_str_keys(inner) if isinstance(inner, dict) else inner)
+            str(k): (
+                {str(ik): iv for ik, iv in inner.items()}
+                if isinstance(inner, dict)
+                else inner
+            )
             for k, inner in v.items()
         }
     return v
 
 
-# Layer dicts where YAML may produce int keys for digit key names
+# Layer dicts where YAML may produce int keys for digit key names like "1: f1"
 CoercedLayerDict = Annotated[
     dict[str, dict[str, str]],
-    BeforeValidator(_coerce_str_keys),
+    BeforeValidator(_coerce_layer_keys),
 ]
 
 LayerName = Literal["normal", "fn1", "fn2", "fn3"]
@@ -171,21 +175,25 @@ class ProfileConfig(BaseModel):
         return self
 
 
+_VALID_PROFILE_KEYS = {"profile_1", "profile_2", "profile_3"}
+_VALID_MACRO_KEYS = {f"macro_{n}" for n in range(1, 13)}
+
+
 def _profiles_schema(schema: dict[str, object]) -> None:
-    """Add explicit properties for profile numbers 1-3.
+    """Add explicit properties for profile keys (profile_1-profile_3).
 
     Copies the existing additionalProperties ref so that the LSP
-    can offer 1, 2, 3 as completions while keeping the same type.
+    can offer profile_1, profile_2, profile_3 as completions.
     """
     ap = schema.get("additionalProperties", {})
-    schema["properties"] = {str(n): ap for n in range(1, 4)}
+    schema["properties"] = {f"profile_{n}": ap for n in range(1, 4)}
     schema["additionalProperties"] = False
 
 
 def _macros_schema(schema: dict[str, object]) -> None:
-    """Add explicit properties for macro numbers 1-12."""
+    """Add explicit properties for macro keys (macro_1-macro_12)."""
     ap = schema.get("additionalProperties", {})
-    schema["properties"] = {str(n): ap for n in range(1, 13)}
+    schema["properties"] = {f"macro_{n}": ap for n in range(1, 13)}
     schema["additionalProperties"] = False
 
 
@@ -195,32 +203,38 @@ class Config(BaseModel):
     keyboard: Annotated[KeyboardName, Field(description="Keyboard model")]
     layout: Annotated[LayoutName, Field(description="Physical layout")] = "ansi"
     profiles: Annotated[
-        dict[int, ProfileConfig],
+        dict[str, ProfileConfig],
         Field(
             default={},
-            description="Per-profile config (1-3). Omitted = defaults.",
+            description="Per-profile config (profile_1-profile_3). Omitted = defaults.",
             json_schema_extra=_profiles_schema,
         ),
     ] = {}
     macros: Annotated[
-        dict[int, MacroConfig],
+        dict[str, MacroConfig],
         Field(
             default={},
-            description="Macro definitions (1-12). Bind via macro_N targets.",
+            description="Macro definitions (macro_1-macro_12).",
             json_schema_extra=_macros_schema,
         ),
     ] = {}
 
     @model_validator(mode="after")
-    def check_profile_numbers(self) -> Self:
-        for num in self.profiles:
-            if num not in (1, 2, 3):
-                raise ValueError(f"Profile numbers must be 1, 2, or 3, got {num}")
+    def check_profile_keys(self) -> Self:
+        for key in self.profiles:
+            if key not in _VALID_PROFILE_KEYS:
+                raise ValueError(
+                    f"Invalid profile key {key!r}. "
+                    f"Must be one of: profile_1, profile_2, profile_3"
+                )
         return self
 
     @model_validator(mode="after")
-    def check_macro_numbers(self) -> Self:
-        for num in self.macros:
-            if num < 1 or num > 12:
-                raise ValueError(f"Macro numbers must be 1-12, got {num}")
+    def check_macro_keys(self) -> Self:
+        for key in self.macros:
+            if key not in _VALID_MACRO_KEYS:
+                raise ValueError(
+                    f"Invalid macro key {key!r}. "
+                    f"Must be one of: macro_1 through macro_12"
+                )
         return self

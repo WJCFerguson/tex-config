@@ -20,55 +20,69 @@ class TestProfileConfig:
     def test_config_with_layer_overrides(self) -> None:
         cfg = Config(
             keyboard="shinobi",
-            profiles={1: ProfileConfig(layers={"normal": {"esc": "caps_lock"}})},
+            profiles={
+                "profile_1": ProfileConfig(layers={"normal": {"esc": "caps_lock"}})
+            },
         )
-        assert cfg.profiles[1].layers["normal"]["esc"] == "caps_lock"
+        assert cfg.profiles["profile_1"].layers["normal"]["esc"] == "caps_lock"
 
     def test_config_with_fn_keys(self) -> None:
         cfg = Config(
             keyboard="shinobi",
-            profiles={1: ProfileConfig(fn_keys={"fn1": ["left_ctrl"]})},
+            profiles={"profile_1": ProfileConfig(fn_keys={"fn1": ["left_ctrl"]})},
         )
-        assert cfg.profiles[1].fn_keys["fn1"] == ["left_ctrl"]
+        assert cfg.profiles["profile_1"].fn_keys["fn1"] == ["left_ctrl"]
 
-    def test_invalid_profile_number_0(self) -> None:
-        with pytest.raises(ValidationError, match="Profile numbers must be 1, 2, or 3"):
-            Config(keyboard="shinobi", profiles={0: ProfileConfig()})
+    def test_invalid_profile_key_profile0(self) -> None:
+        with pytest.raises(ValidationError, match="Invalid profile key"):
+            Config(keyboard="shinobi", profiles={"profile0": ProfileConfig()})
 
-    def test_invalid_profile_number_4(self) -> None:
-        with pytest.raises(ValidationError, match="Profile numbers must be 1, 2, or 3"):
-            Config(keyboard="shinobi", profiles={4: ProfileConfig()})
+    def test_invalid_profile_key_profile4(self) -> None:
+        with pytest.raises(ValidationError, match="Invalid profile key"):
+            Config(keyboard="shinobi", profiles={"profile4": ProfileConfig()})
+
+    def test_invalid_profile_key_bad(self) -> None:
+        with pytest.raises(ValidationError, match="Invalid profile key"):
+            Config(keyboard="shinobi", profiles={"bad": ProfileConfig()})
 
     def test_invalid_layer_name(self) -> None:
         with pytest.raises(ValidationError, match="Invalid layer name"):
             Config(
                 keyboard="shinobi",
-                profiles={1: ProfileConfig(layers={"bogus": {"a": "b"}})},
+                profiles={"profile_1": ProfileConfig(layers={"bogus": {"a": "b"}})},
             )
 
     def test_invalid_fn_layer_name(self) -> None:
         with pytest.raises(ValidationError, match="Invalid FN layer name"):
             Config(
                 keyboard="shinobi",
-                profiles={1: ProfileConfig(fn_keys={"normal": ["a"]})},
+                profiles={"profile_1": ProfileConfig(fn_keys={"normal": ["a"]})},
             )
 
     def test_fn_keys_max_4(self) -> None:
         with pytest.raises(ValidationError, match="Maximum 4 FN keys"):
             Config(
                 keyboard="shinobi",
-                profiles={1: ProfileConfig(fn_keys={"fn1": ["a", "b", "c", "d", "e"]})},
+                profiles={
+                    "profile_1": ProfileConfig(
+                        fn_keys={"fn1": ["a", "b", "c", "d", "e"]}
+                    )
+                },
             )
 
 
 class TestMacroConfig:
-    def test_invalid_macro_number_0(self) -> None:
-        with pytest.raises(ValidationError, match="Macro numbers must be 1-12"):
-            Config(keyboard="shinobi", macros={0: MacroConfig(text="hello")})
+    def test_invalid_macro_key_macro_0(self) -> None:
+        with pytest.raises(ValidationError, match="Invalid macro key"):
+            Config(keyboard="shinobi", macros={"macro_0": MacroConfig(text="hello")})
 
-    def test_invalid_macro_number_13(self) -> None:
-        with pytest.raises(ValidationError, match="Macro numbers must be 1-12"):
-            Config(keyboard="shinobi", macros={13: MacroConfig(text="hello")})
+    def test_invalid_macro_key_macro_13(self) -> None:
+        with pytest.raises(ValidationError, match="Invalid macro key"):
+            Config(keyboard="shinobi", macros={"macro_13": MacroConfig(text="hello")})
+
+    def test_invalid_macro_key_bad(self) -> None:
+        with pytest.raises(ValidationError, match="Invalid macro key"):
+            Config(keyboard="shinobi", macros={"bad": MacroConfig(text="hello")})
 
     def test_macro_text_and_steps_mutually_exclusive(self) -> None:
         with pytest.raises(ValidationError, match="mutually exclusive"):
@@ -110,20 +124,20 @@ class TestYamlAndSchema:
 keyboard: shinobi
 layout: iso
 profiles:
-  1:
+  profile_1:
     layers:
       normal:
         esc: caps_lock
 macros:
-  1:
+  macro_1:
     text: hello
 """
         )
         cfg = Config(**raw)
         assert cfg.keyboard == "shinobi"
         assert cfg.layout == "iso"
-        assert cfg.profiles[1].layers["normal"]["esc"] == "caps_lock"
-        assert cfg.macros[1].text == "hello"
+        assert cfg.profiles["profile_1"].layers["normal"]["esc"] == "caps_lock"
+        assert cfg.macros["macro_1"].text == "hello"
 
     def test_model_json_schema(self) -> None:
         schema = Config.model_json_schema()

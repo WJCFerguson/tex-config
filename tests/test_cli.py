@@ -19,7 +19,7 @@ def _remap_config() -> dict[str, Any]:
         "keyboard": "shinobi",
         "layout": "ansi",
         "profiles": {
-            1: {
+            "profile_1": {
                 "layers": {
                     "normal": {
                         "capslock": "left_control",

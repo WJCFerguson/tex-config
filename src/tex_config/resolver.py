@@ -125,7 +125,7 @@ def resolve(config: Config) -> ResolvedConfig:
     resolved = ResolvedConfig()
 
     for profile_num in range(1, 4):
-        profile_config = config.profiles.get(profile_num)
+        profile_config = config.profiles.get(f"profile_{profile_num}")
         rp = ResolvedProfile()
 
         if profile_config is not None:
@@ -155,7 +155,8 @@ def resolve(config: Config) -> ResolvedConfig:
 
         resolved.profiles.append(rp)
 
-    for macro_num, macro_config in config.macros.items():
-        resolved.macros[macro_num - 1] = _resolve_macro(macro_config)
+    for macro_key, macro_config in config.macros.items():
+        macro_idx = int(macro_key.split("_")[1]) - 1
+        resolved.macros[macro_idx] = _resolve_macro(macro_config)
 
     return resolved

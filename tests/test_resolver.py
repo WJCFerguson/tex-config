@@ -63,7 +63,9 @@ class TestKeyRemap:
             keyboard="shinobi",
             layout="ansi",
             profiles={
-                1: ProfileConfig(layers={"normal": {"capslock": "left_control"}})
+                "profile_1": ProfileConfig(
+                    layers={"normal": {"capslock": "left_control"}}
+                )
             },
         )
         result = resolve(cfg)
@@ -74,7 +76,7 @@ class TestKeyRemap:
         cfg = Config(
             keyboard="shinobi",
             layout="ansi",
-            profiles={1: ProfileConfig(layers={"fn1": {"escape": "grave"}})},
+            profiles={"profile_1": ProfileConfig(layers={"fn1": {"escape": "grave"}})},
         )
         result = resolve(cfg)
         # escape=0x29, grave=0x35, fn1 layer=1
@@ -88,7 +90,11 @@ class TestFnKeysOverride:
         cfg = Config(
             keyboard="shinobi",
             layout="ansi",
-            profiles={1: ProfileConfig(fn_keys={"fn1": ["capslock", "right_control"]})},
+            profiles={
+                "profile_1": ProfileConfig(
+                    fn_keys={"fn1": ["capslock", "right_control"]}
+                )
+            },
         )
         result = resolve(cfg)
         # Should use matrix positions, not defaults
@@ -104,11 +110,11 @@ class TestMacroTextExpansion:
             keyboard="shinobi",
             layout="ansi",
             macros={
-                1: MacroConfig(text="Hi"),
+                "macro_1": MacroConfig(text="Hi"),
             },
         )
         result = resolve(cfg)
-        steps = result.macros[0]  # macro 1 -> index 0
+        steps = result.macros[0]  # macro_1 -> index 0
 
         shift = name_to_code("left_shift")
         h = name_to_code("h")
@@ -130,11 +136,11 @@ class TestMacroTextExpansion:
             keyboard="shinobi",
             layout="ansi",
             macros={
-                2: MacroConfig(text="a", delay_ms=100),
+                "macro_2": MacroConfig(text="a", delay_ms=100),
             },
         )
         result = resolve(cfg)
-        steps = result.macros[1]  # macro 2 -> index 1
+        steps = result.macros[1]  # macro_2 -> index 1
         assert all(s.delay_ms == 100 for s in steps)
 
     def test_unsupported_char_raises(self) -> None:
@@ -142,7 +148,7 @@ class TestMacroTextExpansion:
             keyboard="shinobi",
             layout="ansi",
             macros={
-                1: MacroConfig(text="\x00"),
+                "macro_1": MacroConfig(text="\x00"),
             },
         )
         with pytest.raises(ValueError, match="unmappable character"):
@@ -157,7 +163,7 @@ class TestMacroExplicitSteps:
             keyboard="shinobi",
             layout="ansi",
             macros={
-                1: MacroConfig(
+                "macro_1": MacroConfig(
                     steps=[
                         MacroStep(press="left_control", delay_ms=10),
                         MacroStep(press="c", delay_ms=10),
@@ -187,9 +193,9 @@ class TestMacroKeyBinding:
             keyboard="shinobi",
             layout="ansi",
             profiles={
-                1: ProfileConfig(layers={"normal": {"s": "macro_1"}}),
+                "profile_1": ProfileConfig(layers={"normal": {"s": "macro_1"}}),
             },
-            macros={1: MacroConfig(text="a")},
+            macros={"macro_1": MacroConfig(text="a")},
         )
         result = resolve(cfg)
         p1 = result.profiles[0]
@@ -206,9 +212,9 @@ class TestMacroKeyBinding:
             keyboard="shinobi",
             layout="ansi",
             profiles={
-                1: ProfileConfig(layers={"fn1": {"d": "macro_2"}}),
+                "profile_1": ProfileConfig(layers={"fn1": {"d": "macro_2"}}),
             },
-            macros={2: MacroConfig(text="b")},
+            macros={"macro_2": MacroConfig(text="b")},
         )
         result = resolve(cfg)
         p1 = result.profiles[0]
@@ -225,7 +231,9 @@ class TestUnspecifiedProfiles:
             keyboard="shinobi",
             layout="ansi",
             profiles={
-                1: ProfileConfig(layers={"normal": {"capslock": "left_control"}})
+                "profile_1": ProfileConfig(
+                    layers={"normal": {"capslock": "left_control"}}
+                )
             },
         )
         result = resolve(cfg)

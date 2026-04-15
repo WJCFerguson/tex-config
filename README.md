@@ -51,7 +51,7 @@ keyboard: shinobi
 layout: ansi
 
 profiles:
-  1:
+  profile_1:
     layers:
       normal:
         capslock: left_control
@@ -88,7 +88,7 @@ Remap keys on any layer:
 
 ```yaml
 profiles:
-  1:
+  profile_1:
     layers:
       normal:
         capslock: left_control      # CapsLock becomes Ctrl
@@ -111,7 +111,7 @@ Choose which physical keys activate each FN layer (max 4 per layer):
 
 ```yaml
 profiles:
-  1:
+  profile_1:
     fn_keys:
       fn1: [right_alt, mouse_middle]
       fn2: [capslock]
@@ -123,19 +123,19 @@ Define macros and bind them to keys:
 
 ```yaml
 profiles:
-  1:
+  profile_1:
     layers:
       fn1:
         f1: macro_1               # FN1+F1 triggers macro 1
         f2: macro_2
 
 macros:
-  1:
+  macro_1:
     text: "Hello, World!"          # Type a string (US ANSI layout)
-  2:
+  macro_2:
     text: "git commit -m \"\""
     delay_ms: 30                   # Override inter-key delay (default 50ms)
-  3:
+  macro_3:
     steps:                         # Explicit key sequences
       - press: left_control
       - press: c
@@ -152,15 +152,15 @@ The keyboard supports 3 profiles, selectable via DIP switches:
 
 ```yaml
 profiles:
-  1:
+  profile_1:
     layers:
       normal:
         capslock: left_control
-  2:
+  profile_2:
     layers:
       normal:
         capslock: escape           # Profile 2: Caps = Esc instead
-  # Profile 3: unmodified defaults
+  # profile_3: unmodified defaults
 ```
 
 ## CLI Reference
