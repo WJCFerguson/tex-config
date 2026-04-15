@@ -138,15 +138,36 @@ _ANSI_DEFAULTS = LayoutDefaults(
     fn1_defaults=_SHINOBI_FN1_DEFAULTS,
 )
 
-# ISO and JIS have different bottom-row defaults (different key at position 6,0,
-# Enter/backslash swap, extra ISO key). Until those are properly mapped, only
-# ANSI is supported.
+_ISO_KEY_ASSIGNMENTS: dict[tuple[str, str], str] = {
+    ("fn_key", "normal"): "right_alt",
+    ("backslash", "normal"): "enter",
+    ("enter", "normal"): "backslash",
+}
+
+_ISO_DEFAULTS = LayoutDefaults(
+    key_assignments=_ISO_KEY_ASSIGNMENTS,
+    fn_positions={"fn1": [0x30, 0x46]},
+    fn1_defaults=_SHINOBI_FN1_DEFAULTS,
+)
+
+_JIS_KEY_ASSIGNMENTS: dict[tuple[str, str], str] = {
+    ("fn_key", "normal"): "right_alt",
+    ("backslash", "normal"): "enter",
+    ("enter", "normal"): "backslash",
+}
+
+_JIS_DEFAULTS = LayoutDefaults(
+    key_assignments=_JIS_KEY_ASSIGNMENTS,
+    fn_positions={"fn1": [0x30, 0x46]},
+    fn1_defaults=_SHINOBI_FN1_DEFAULTS,
+)
+
 SHINOBI = KeyboardModel(
     name="shinobi",
-    supported_layouts=["ansi"],
+    supported_layouts=["ansi", "iso", "jis"],
     matrix=SHINOBI_MATRIX,
     available_keys=list(SHINOBI_MATRIX.keys()),
-    _defaults={"ansi": _ANSI_DEFAULTS},
+    _defaults={"ansi": _ANSI_DEFAULTS, "iso": _ISO_DEFAULTS, "jis": _JIS_DEFAULTS},
 )
 
 register_keyboard(SHINOBI)

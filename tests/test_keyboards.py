@@ -25,7 +25,7 @@ class TestShinobiModel:
         return KEYBOARDS["shinobi"]
 
     def test_supported_layouts(self, shinobi: KeyboardModel) -> None:
-        assert shinobi.supported_layouts == ["ansi"]
+        assert shinobi.supported_layouts == ["ansi", "iso", "jis"]
 
     def test_matrix_capslock(self, shinobi: KeyboardModel) -> None:
         assert shinobi.matrix["capslock"] == 0x2C
@@ -80,6 +80,47 @@ class TestShinobiModel:
 
     def test_matrix_international2(self, shinobi: KeyboardModel) -> None:
         assert shinobi.matrix["international2"] == 0x6E  # colRow "13,6" — JIS Katakana
+
+    # ISO defaults
+    def test_iso_fn_key_sends_right_alt(self, shinobi: KeyboardModel) -> None:
+        defaults = shinobi.get_defaults("iso")
+        assert defaults.key_assignments[("fn_key", "normal")] == "right_alt"
+
+    def test_iso_backslash_sends_enter(self, shinobi: KeyboardModel) -> None:
+        defaults = shinobi.get_defaults("iso")
+        assert defaults.key_assignments[("backslash", "normal")] == "enter"
+
+    def test_iso_enter_sends_backslash(self, shinobi: KeyboardModel) -> None:
+        defaults = shinobi.get_defaults("iso")
+        assert defaults.key_assignments[("enter", "normal")] == "backslash"
+
+    def test_iso_fn_positions_same_as_ansi(self, shinobi: KeyboardModel) -> None:
+        ansi = shinobi.get_defaults("ansi")
+        iso = shinobi.get_defaults("iso")
+        assert iso.fn_positions == ansi.fn_positions
+
+    def test_iso_fn1_defaults_same_as_ansi(self, shinobi: KeyboardModel) -> None:
+        ansi = shinobi.get_defaults("ansi")
+        iso = shinobi.get_defaults("iso")
+        assert iso.fn1_defaults == ansi.fn1_defaults
+
+    # JIS defaults
+    def test_jis_fn_key_sends_right_alt(self, shinobi: KeyboardModel) -> None:
+        defaults = shinobi.get_defaults("jis")
+        assert defaults.key_assignments[("fn_key", "normal")] == "right_alt"
+
+    def test_jis_backslash_sends_enter(self, shinobi: KeyboardModel) -> None:
+        defaults = shinobi.get_defaults("jis")
+        assert defaults.key_assignments[("backslash", "normal")] == "enter"
+
+    def test_jis_enter_sends_backslash(self, shinobi: KeyboardModel) -> None:
+        defaults = shinobi.get_defaults("jis")
+        assert defaults.key_assignments[("enter", "normal")] == "backslash"
+
+    def test_jis_fn_positions_same_as_ansi(self, shinobi: KeyboardModel) -> None:
+        ansi = shinobi.get_defaults("ansi")
+        jis = shinobi.get_defaults("jis")
+        assert jis.fn_positions == ansi.fn_positions
 
     def test_get_defaults_bad_layout_raises(self, shinobi: KeyboardModel) -> None:
         with pytest.raises(KeyError, match="bad_layout"):
