@@ -223,6 +223,80 @@ class TestMacroKeyBinding:
         )
 
 
+class TestIsoJisSourceKeycode:
+    """ISO/JIS layouts use key_assignments to determine source keycodes."""
+
+    def test_ansi_fn_key_remap_uses_fn_key_code(self) -> None:
+        """In ANSI, remapping fn_key uses G12 (203) as source."""
+        cfg = Config(
+            keyboard="shinobi",
+            layout="ansi",
+            profiles={
+                "profile_1": ProfileConfig(
+                    layers={"normal": {"fn_key": "left_control"}}
+                )
+            },
+        )
+        result = resolve(cfg)
+        # fn_key=203 (G12), left_control=224
+        assert result.profiles[0].key_changes[(203, 0)] == 224
+
+    def test_iso_fn_key_remap_uses_right_alt_code(self) -> None:
+        """In ISO, fn_key position defaults to right_alt, so source is R_ALT (230)."""
+        cfg = Config(
+            keyboard="shinobi",
+            layout="iso",
+            profiles={
+                "profile_1": ProfileConfig(
+                    layers={"normal": {"fn_key": "left_control"}}
+                )
+            },
+        )
+        result = resolve(cfg)
+        # ISO fn_key default is right_alt=230, left_control=224
+        assert result.profiles[0].key_changes[(230, 0)] == 224
+
+    def test_iso_backslash_remap_uses_enter_code(self) -> None:
+        """In ISO, backslash position defaults to enter, so source is ENTER (40)."""
+        cfg = Config(
+            keyboard="shinobi",
+            layout="iso",
+            profiles={
+                "profile_1": ProfileConfig(layers={"normal": {"backslash": "grave"}})
+            },
+        )
+        result = resolve(cfg)
+        # ISO backslash default is enter=40, grave=53
+        assert result.profiles[0].key_changes[(40, 0)] == 53
+
+    def test_jis_shura_escape_remap_uses_grave_code(self) -> None:
+        """In Shura JIS, escape position defaults to grave, so source is GRAVE (53)."""
+        cfg = Config(
+            keyboard="shura",
+            layout="jis",
+            profiles={
+                "profile_1": ProfileConfig(layers={"normal": {"escape": "capslock"}})
+            },
+        )
+        result = resolve(cfg)
+        # Shura JIS escape default is grave=53, capslock=57
+        assert result.profiles[0].key_changes[(53, 0)] == 57
+
+    def test_ansi_unchanged_no_key_assignments(self) -> None:
+        """ANSI capslock remap still uses identity keycode (no key_assignments)."""
+        cfg = Config(
+            keyboard="shinobi",
+            layout="ansi",
+            profiles={
+                "profile_1": ProfileConfig(
+                    layers={"normal": {"capslock": "left_control"}}
+                )
+            },
+        )
+        result = resolve(cfg)
+        assert result.profiles[0].key_changes[(57, 0)] == 224
+
+
 class TestUnspecifiedProfiles:
     """Profiles 2 and 3 get empty key_changes but have default fn_positions."""
 

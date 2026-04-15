@@ -132,7 +132,10 @@ def resolve(config: Config) -> ResolvedConfig:
             for layer_name, remaps in profile_config.layers.items():
                 layer_idx = LAYER_INDEX[layer_name]
                 for source_name, target_name in remaps.items():
-                    src = name_to_code(source_name)
+                    default_name = defaults.key_assignments.get(
+                        (source_name, layer_name), source_name
+                    )
+                    src = name_to_code(default_name)
                     if is_macro_target(target_name):
                         rp.macro_bindings.append(
                             ResolvedMacroBinding(
