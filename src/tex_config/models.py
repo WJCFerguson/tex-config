@@ -88,26 +88,43 @@ class MacroConfig(BaseModel):
         return self
 
 
+# Reusable sub-schemas for layer key remapping dicts.
+# Each key name is listed as an explicit property so the LSP can
+# offer autocompletion, while additionalProperties keeps validation.
+_KEY_REMAP_SCHEMA: dict[str, object] = {
+    "type": "object",
+    "properties": {
+        k: {"type": "string", "enum": _ALL_KEY_NAMES} for k in _SOURCE_KEY_NAMES
+    },
+    "additionalProperties": {
+        "type": "string",
+        "enum": _ALL_KEY_NAMES,
+    },
+}
+
+_FN_KEYS_ARRAY_SCHEMA: dict[str, object] = {
+    "type": "array",
+    "items": {"type": "string", "enum": _SOURCE_KEY_NAMES},
+    "maxItems": 4,
+}
+
+
 def _layers_schema(schema: dict[str, object]) -> None:
-    """Enrich JSON Schema for the layers dict with key name enums."""
+    """Enrich JSON Schema for the layers dict.
+
+    Defines explicit properties for each layer name so that
+    the YAML Language Server offers autocompletion for them.
+    """
     layer_names = ["normal", "fn1", "fn2", "fn3"]
-    schema["propertyNames"] = {"enum": layer_names}
-    schema["additionalProperties"] = {
-        "type": "object",
-        "propertyNames": {"enum": _SOURCE_KEY_NAMES},
-        "additionalProperties": {"type": "string", "enum": _ALL_KEY_NAMES},
-    }
+    schema["properties"] = {name: _KEY_REMAP_SCHEMA for name in layer_names}
+    schema["additionalProperties"] = False
 
 
 def _fn_keys_schema(schema: dict[str, object]) -> None:
-    """Enrich JSON Schema for the fn_keys dict with key name enums."""
+    """Enrich JSON Schema for the fn_keys dict."""
     fn_layer_names = ["fn1", "fn2", "fn3"]
-    schema["propertyNames"] = {"enum": fn_layer_names}
-    schema["additionalProperties"] = {
-        "type": "array",
-        "items": {"type": "string", "enum": _SOURCE_KEY_NAMES},
-        "maxItems": 4,
-    }
+    schema["properties"] = {name: _FN_KEYS_ARRAY_SCHEMA for name in fn_layer_names}
+    schema["additionalProperties"] = False
 
 
 class ProfileConfig(BaseModel):
@@ -154,6 +171,24 @@ class ProfileConfig(BaseModel):
         return self
 
 
+def _profiles_schema(schema: dict[str, object]) -> None:
+    """Add explicit properties for profile numbers 1-3.
+
+    Copies the existing additionalProperties ref so that the LSP
+    can offer 1, 2, 3 as completions while keeping the same type.
+    """
+    ap = schema.get("additionalProperties", {})
+    schema["properties"] = {str(n): ap for n in range(1, 4)}
+    schema["additionalProperties"] = False
+
+
+def _macros_schema(schema: dict[str, object]) -> None:
+    """Add explicit properties for macro numbers 1-12."""
+    ap = schema.get("additionalProperties", {})
+    schema["properties"] = {str(n): ap for n in range(1, 13)}
+    schema["additionalProperties"] = False
+
+
 class Config(BaseModel):
     """Top-level configuration for a TEX keyboard."""
 
@@ -164,6 +199,7 @@ class Config(BaseModel):
         Field(
             default={},
             description="Per-profile config (1-3). Omitted = defaults.",
+            json_schema_extra=_profiles_schema,
         ),
     ] = {}
     macros: Annotated[
@@ -171,6 +207,7 @@ class Config(BaseModel):
         Field(
             default={},
             description="Macro definitions (1-12). Bind via macro_N targets.",
+            json_schema_extra=_macros_schema,
         ),
     ] = {}
 
