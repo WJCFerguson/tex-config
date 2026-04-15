@@ -14,7 +14,9 @@ SHURA_MATRIX: dict[str, int] = {
     "left_control": 0x00,  # colRow "0,0"
     "left_win": 0x08,  # colRow "1,0"
     "left_alt": 0x10,  # colRow "2,0"
+    "international5": 0x18,  # colRow "3,0" — JIS Muhenkan (ANSI: unused gap)
     "spacebar": 0x20,  # colRow "4,0"
+    "international2": 0x28,  # colRow "5,0" — JIS Katakana (ANSI: unused gap)
     "right_alt": 0x30,  # colRow "6,0"
     "right_win": 0x38,  # colRow "7,0"
     "right_control": 0x40,  # colRow "8,0"
@@ -26,10 +28,12 @@ SHURA_MATRIX: dict[str, int] = {
     "dot": 0x21,  # colRow "4,1"
     "slash": 0x29,  # colRow "5,1"
     "right_shift": 0x31,  # colRow "6,1"
+    "international1": 0x39,  # colRow "7,1" — JIS Ro key
     # Row 2
     "apostrophe": 0x02,  # colRow "0,2"
     "enter": 0x0A,  # colRow "1,2"
     "left_shift": 0x12,  # colRow "2,2"
+    "non_us_backslash": 0x1A,  # colRow "3,2" — ISO key next to left shift
     "z": 0x22,  # colRow "4,2"
     "x": 0x2A,  # colRow "5,2"
     "c": 0x32,  # colRow "6,2"
@@ -67,6 +71,7 @@ SHURA_MATRIX: dict[str, int] = {
     "0": 0x16,  # colRow "2,6"
     "minus": 0x1E,  # colRow "3,6"
     "equal": 0x26,  # colRow "4,6"
+    "international3": 0x2E,  # colRow "5,6" — JIS Yen key
     "backspace": 0x36,  # colRow "6,6"
     "tab": 0x3E,  # colRow "7,6"
     # Row 7

@@ -257,8 +257,29 @@ class TestShuraModel:
         defaults = shura.get_defaults("ansi")
         assert defaults.fn1_defaults["up_arrow"] == "page_up"
 
+    # ISO/JIS matrix positions
+    def test_matrix_non_us_backslash(self, shura: KeyboardModel) -> None:
+        assert shura.matrix["non_us_backslash"] == 0x1A  # colRow "3,2"
+
+    def test_matrix_international1(self, shura: KeyboardModel) -> None:
+        assert shura.matrix["international1"] == 0x39  # colRow "7,1"
+
+    def test_matrix_international3(self, shura: KeyboardModel) -> None:
+        assert shura.matrix["international3"] == 0x2E  # colRow "5,6" — JIS Yen
+
+    def test_matrix_international5(self, shura: KeyboardModel) -> None:
+        assert (
+            shura.matrix["international5"] == 0x18
+        )  # colRow "3,0" — JIS Muhenkan (bottom row gap)
+
+    def test_matrix_international2(self, shura: KeyboardModel) -> None:
+        assert (
+            shura.matrix["international2"] == 0x28
+        )  # colRow "5,0" — JIS Katakana (bottom row gap)
+
     def test_matrix_key_count(self, shura: KeyboardModel) -> None:
-        assert len(shura.matrix) == 69
+        # 69 ANSI + 5 ISO/JIS = 74
+        assert len(shura.matrix) == 74
 
 
 class TestKodachiModel:
