@@ -1,19 +1,35 @@
 """Pydantic models for TEX keyboard configuration files."""
 
-from typing import Self
+from typing import Annotated, Literal, Self
 
-from pydantic import BaseModel, model_validator
+from pydantic import BaseModel, Field, model_validator
 
-VALID_LAYERS = {"normal", "fn1", "fn2", "fn3"}
-VALID_FN_LAYERS = {"fn1", "fn2", "fn3"}
+from tex_config.keycode import KEYCODES, MACRO_NAMES
+
+# All valid key names: regular keys + macro targets
+_ALL_KEY_NAMES = sorted(KEYCODES.keys()) + sorted(MACRO_NAMES.keys())
+# Source keys (what you remap FROM) — only regular keys, not macro targets
+_SOURCE_KEY_NAMES = sorted(KEYCODES.keys())
+
+LayerName = Literal["normal", "fn1", "fn2", "fn3"]
+FnLayerName = Literal["fn1", "fn2", "fn3"]
+KeyboardName = Literal["shinobi", "yoda2", "shura"]
+LayoutName = Literal["ansi", "iso", "jis"]
+
+# Annotated types that embed enum info into the JSON Schema
+KeyName = Annotated[str, Field(json_schema_extra={"enum": _ALL_KEY_NAMES})]
+SourceKeyName = Annotated[str, Field(json_schema_extra={"enum": _SOURCE_KEY_NAMES})]
 
 
 class MacroStep(BaseModel):
     """A single macro step: either a key press or release."""
 
-    press: str | None = None
-    release: str | None = None
-    delay_ms: int = 50
+    press: SourceKeyName | None = None
+    release: SourceKeyName | None = None
+    delay_ms: Annotated[
+        int,
+        Field(ge=0, le=10000, description="Delay after this step in ms"),
+    ] = 50
 
     @model_validator(mode="after")
     def check_press_or_release(self) -> Self:
@@ -30,9 +46,18 @@ class MacroStep(BaseModel):
 class MacroConfig(BaseModel):
     """A macro definition: either text shorthand or explicit steps."""
 
-    text: str | None = None
-    delay_ms: int = 50
-    steps: list[MacroStep] | None = None
+    text: Annotated[
+        str | None,
+        Field(description="Type a string (US ANSI). Exclusive with steps."),
+    ] = None
+    delay_ms: Annotated[
+        int,
+        Field(ge=0, le=10000, description="Inter-key delay in ms for text"),
+    ] = 50
+    steps: Annotated[
+        list[MacroStep] | None,
+        Field(description="Press/release sequence. Exclusive with text."),
+    ] = None
 
     @model_validator(mode="after")
     def check_text_or_steps(self) -> Self:
@@ -45,25 +70,63 @@ class MacroConfig(BaseModel):
         return self
 
 
+def _layers_schema(schema: dict[str, object]) -> None:
+    """Enrich JSON Schema for the layers dict with key name enums."""
+    layer_names = ["normal", "fn1", "fn2", "fn3"]
+    schema["propertyNames"] = {"enum": layer_names}
+    schema["additionalProperties"] = {
+        "type": "object",
+        "propertyNames": {"enum": _SOURCE_KEY_NAMES},
+        "additionalProperties": {"type": "string", "enum": _ALL_KEY_NAMES},
+    }
+
+
+def _fn_keys_schema(schema: dict[str, object]) -> None:
+    """Enrich JSON Schema for the fn_keys dict with key name enums."""
+    fn_layer_names = ["fn1", "fn2", "fn3"]
+    schema["propertyNames"] = {"enum": fn_layer_names}
+    schema["additionalProperties"] = {
+        "type": "array",
+        "items": {"type": "string", "enum": _SOURCE_KEY_NAMES},
+        "maxItems": 4,
+    }
+
+
 class ProfileConfig(BaseModel):
     """Configuration overrides for a single profile."""
 
-    layers: dict[str, dict[str, str]] = {}
-    fn_keys: dict[str, list[str]] = {}
+    layers: Annotated[
+        dict[str, dict[str, str]],
+        Field(
+            default={},
+            description="Key remappings per layer.",
+            json_schema_extra=_layers_schema,
+        ),
+    ] = {}
+    fn_keys: Annotated[
+        dict[str, list[str]],
+        Field(
+            default={},
+            description="Physical keys that activate each FN layer (max 4 per layer).",
+            json_schema_extra=_fn_keys_schema,
+        ),
+    ] = {}
 
     @model_validator(mode="after")
     def check_layer_names(self) -> Self:
+        valid_layers = {"normal", "fn1", "fn2", "fn3"}
+        valid_fn = {"fn1", "fn2", "fn3"}
         for name in self.layers:
-            if name not in VALID_LAYERS:
+            if name not in valid_layers:
                 raise ValueError(
                     f"Invalid layer name {name!r}. "
-                    f"Must be one of: {', '.join(sorted(VALID_LAYERS))}"
+                    f"Must be one of: {', '.join(sorted(valid_layers))}"
                 )
         for name in self.fn_keys:
-            if name not in VALID_FN_LAYERS:
+            if name not in valid_fn:
                 raise ValueError(
                     f"Invalid FN layer name {name!r}. "
-                    f"Must be one of: {', '.join(sorted(VALID_FN_LAYERS))}"
+                    f"Must be one of: {', '.join(sorted(valid_fn))}"
                 )
         for name, keys in self.fn_keys.items():
             if len(keys) > 4:
@@ -76,10 +139,22 @@ class ProfileConfig(BaseModel):
 class Config(BaseModel):
     """Top-level configuration for a TEX keyboard."""
 
-    keyboard: str
-    layout: str = "ansi"
-    profiles: dict[int, ProfileConfig] = {}
-    macros: dict[int, MacroConfig] = {}
+    keyboard: Annotated[KeyboardName, Field(description="Keyboard model")]
+    layout: Annotated[LayoutName, Field(description="Physical layout")] = "ansi"
+    profiles: Annotated[
+        dict[int, ProfileConfig],
+        Field(
+            default={},
+            description="Per-profile config (1-3). Omitted = defaults.",
+        ),
+    ] = {}
+    macros: Annotated[
+        dict[int, MacroConfig],
+        Field(
+            default={},
+            description="Macro definitions (1-12). Bind via macro_N targets.",
+        ),
+    ] = {}
 
     @model_validator(mode="after")
     def check_profile_numbers(self) -> Self:
