@@ -1,4 +1,7 @@
-"""TEX Yoda2 keyboard model definition."""
+"""TEX Yoda2 keyboard model definition.
+
+Matrix positions and defaults verified against program.tex.com.tw/yoda2/.
+"""
 
 from tex_config.keyboards import (
     KeyboardModel,

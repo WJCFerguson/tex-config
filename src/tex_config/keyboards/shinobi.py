@@ -1,4 +1,7 @@
-"""TEX Shinobi keyboard model definition."""
+"""TEX Shinobi keyboard model definition.
+
+Matrix positions and defaults verified against program.tex.com.tw/shinobi/.
+"""
 
 from tex_config.keyboards import (
     KeyboardModel,

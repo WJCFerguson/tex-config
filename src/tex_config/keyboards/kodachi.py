@@ -2,7 +2,7 @@
 
 The Kodachi shares the same electrical matrix as the Yoda2 but has the FN1
 activation key at position 6,0 (dedicated fn_key / G12) instead of the Yoda2's
-4,0 (right_alt).
+4,0 (right_alt). Verified against program.tex.com.tw/kodachi/.
 """
 
 from tex_config.keyboards import (

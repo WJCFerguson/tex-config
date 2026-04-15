@@ -1,4 +1,7 @@
-"""TEX Shura keyboard model definition."""
+"""TEX Shura keyboard model definition.
+
+Matrix positions and defaults verified against program.tex.com.tw/shura/.
+"""
 
 from tex_config.keyboards import (
     KeyboardModel,

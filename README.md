@@ -6,9 +6,10 @@ A local, offline CLI tool for configuring [TEX](https://tex.com.tw/) mechanical 
 
 ## Supported Keyboards
 
-- **Shinobi** (ANSI)
-- **Yoda2** (ANSI)
-- **Shura** (ANSI)
+- **Kodachi** (ANSI) — [configurator](https://program.tex.com.tw/kodachi/)
+- **Shinobi** (ANSI) — [configurator](https://program.tex.com.tw/shinobi/)
+- **Yoda2** (ANSI) — [configurator](https://program.tex.com.tw/yoda2/)
+- **Shura** (ANSI) — [configurator](https://program.tex.com.tw/shura/)
 
 ## Why
 
@@ -228,7 +229,7 @@ Run `tex-config schema --output schema.json` for the complete list.
 
 ```bash
 uv venv && uv pip install -e . && uv pip install pytest ruff mypy pre-commit
-uv run pytest                    # Run tests (178 tests)
+uv run pytest                    # Run tests
 uv run ruff check src/ tests/   # Lint
 uv run mypy src/                 # Type check
 uv run pre-commit install        # Install git hooks
@@ -242,7 +243,9 @@ Binary format details are documented in [`docs/specs/2026-04-15-tex-config-desig
 
 ## Acknowledgements
 
-[garzoc/tex_yoda_2_configurator](https://github.com/garzoc/tex_yoda_2_configurator) independently reverse-engineered the same binary format and provided valuable cross-references for verifying matrix positions and key declarations across all three keyboard models.
+Matrix positions, key codes, and default layer bindings are verified against the official TEX web configurators (`program.tex.com.tw/{kodachi,shinobi,yoda2,shura}/build/tex.js`).
+
+[garzoc/tex_yoda_2_configurator](https://github.com/garzoc/tex_yoda_2_configurator) independently reverse-engineered the same binary format and provided valuable cross-references for verifying matrix positions and key declarations.
 
 | | tex_yoda_2_configurator | tex-config |
 |---|---|---|
@@ -250,7 +253,7 @@ Binary format details are documented in [`docs/specs/2026-04-15-tex-config-desig
 | Binary encoding | Full-key (all keys emitted) | Delta-only (changed keys only) |
 | Macro support | Partial | Full (including text shorthand) |
 | Validation | None | Pydantic with JSON Schema export |
-| Keyboards | Shinobi, Yoda2, Shura | Shinobi, Yoda2, Shura |
+| Keyboards | Shinobi, Yoda2, Shura | Kodachi, Shinobi, Yoda2, Shura |
 
 ## License
 
