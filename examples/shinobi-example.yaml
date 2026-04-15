@@ -1,0 +1,41 @@
+# Example TEX Shinobi configuration
+# Only specify keys you want to change — everything else keeps its default.
+
+keyboard: shinobi
+layout: ansi
+
+profiles:
+  1:
+    layers:
+      normal:
+        # Swap CapsLock and Left Control
+        capslock: left_control
+        left_control: capslock
+      fn1:
+        # Number row becomes F-keys on FN1
+        "1": f1
+        "2": f2
+        "3": f3
+        "4": f4
+        "5": f5
+        "6": f6
+        "7": f7
+        "8": f8
+        "9": f9
+        "0": f10
+        minus: f11
+        equal: f12
+        escape: grave
+    fn_keys:
+      fn1: [right_alt, mouse_middle]
+
+macros:
+  1:
+    text: "Hello, World!"
+  2:
+    steps:
+      - press: left_control
+      - press: c
+        delay_ms: 100
+      - release: c
+      - release: left_control
