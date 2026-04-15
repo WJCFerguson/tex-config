@@ -12,6 +12,12 @@ class TestKeyboardRegistry:
     def test_shinobi_is_keyboard_model(self) -> None:
         assert isinstance(KEYBOARDS["shinobi"], KeyboardModel)
 
+    def test_kodachi_registered(self) -> None:
+        assert "kodachi" in KEYBOARDS
+
+    def test_four_keyboards_registered(self) -> None:
+        assert len(KEYBOARDS) == 4
+
 
 class TestShinobiModel:
     @pytest.fixture()
