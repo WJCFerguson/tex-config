@@ -14,6 +14,7 @@ SHINOBI_MATRIX: dict[str, int] = {
     "spacebar": 0x18,  # colRow "3,0"
     "right_alt": 0x20,  # colRow "4,0"
     "application": 0x28,  # colRow "5,0"
+    "fn_key": 0x30,  # colRow "6,0" — dedicated TEX FN key, bottom-left (G12)
     "right_control": 0x38,  # colRow "7,0"
     # Row 1
     "b": 0x01,  # colRow "0,1"
@@ -126,8 +127,8 @@ _SHINOBI_FN1_DEFAULTS: dict[str, str] = {
 _ANSI_DEFAULTS = LayoutDefaults(
     fn_positions={
         1: {"fn1": [0x00, 0x46]},  # left_control + mouse_middle
-        2: {"fn1": [0x30, 0x46]},  # G12 (6,0) + mouse_middle
-        3: {"fn1": [0x30, 0x46]},  # G12 (6,0) + mouse_middle
+        2: {"fn1": [0x30, 0x46]},  # fn_key (G12) + mouse_middle
+        3: {"fn1": [0x30, 0x46]},  # fn_key (G12) + mouse_middle
     },
     fn1_defaults=_SHINOBI_FN1_DEFAULTS,
 )
