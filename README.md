@@ -57,13 +57,12 @@ profiles:
       normal:
         capslock: left_control
         left_control: capslock
-      fn1:
-        1: f1
-        2: f2
-        3: f3
-        escape: grave
-    fn_keys:
-      fn1: [left_control, mouse_middle]
+      fn1: 
+        # with fn1 (that's also middle mouse) to do vi-style motion
+        h: left_arrow
+        j: down_arrow
+        k: up_arrow
+        l: right_arrow
 ```
 
 3. Build the `.TEX` file:
@@ -108,7 +107,7 @@ Layers: `normal`, `fn1`, `fn2`, `fn3`
 
 ### FN Key Assignment
 
-Choose which physical keys activate each FN layer (max 4 per layer):
+Choose which physical keys activate each FN layer (up to 4 per layer, limited by the binary format):
 
 ```yaml
 profiles:
