@@ -6,10 +6,10 @@ A local, offline CLI tool for configuring [TEX](https://tex.com.tw/) mechanical 
 
 ## Supported Keyboards
 
-- **Kodachi** (ANSI) — [configurator](https://program.tex.com.tw/kodachi/)
-- **Shinobi** (ANSI) — [configurator](https://program.tex.com.tw/shinobi/)
-- **Yoda2** (ANSI) — [configurator](https://program.tex.com.tw/yoda2/)
-- **Shura** (ANSI) — [configurator](https://program.tex.com.tw/shura/)
+- **Kodachi** (ANSI, ISO, JIS) — [configurator](https://program.tex.com.tw/kodachi/)
+- **Shinobi** (ANSI, ISO, JIS) — [configurator](https://program.tex.com.tw/shinobi/)
+- **Yoda2** (ANSI, ISO, JIS) — [configurator](https://program.tex.com.tw/yoda2/)
+- **Shura** (ANSI, ISO, JIS) — [configurator](https://program.tex.com.tw/shura/)
 
 ## Why
 
@@ -118,14 +118,7 @@ profiles:
       fn2: [capslock]
 ```
 
-> **Note (Shinobi):** The web configurator's profile 1 default swaps the physical Ctrl and FN keys — Ctrl moves to the corner and FN takes the Ctrl position. This tool uses uniform defaults across all profiles (FN on the dedicated `fn_key`, Ctrl on `left_control`). To replicate the web configurator's profile 1 swap:
-> ```yaml
->     layers:
->       normal:
->         fn_key: left_control        # FN key sends Ctrl
->     fn_keys:
->       fn1: [left_control, mouse_middle]  # Ctrl key activates FN1
-> ```
+If you don't specify FN key positions, the keyboard's hardware defaults are used (see [Firmware Defaults](#firmware-defaults) below).
 
 ### Macros
 
@@ -172,6 +165,60 @@ profiles:
         capslock: escape           # Profile 2: Caps = Esc instead
   # profile_3: unmodified defaults
 ```
+
+## Firmware Defaults
+
+TEX keyboards have two operating modes controlled by DIP switches on the back:
+
+**Without a `.TEX` profile file** (factory mode), the DIP switches control built-in key swaps:
+
+| DIP Port | Shinobi Effect |
+|----------|----------------|
+| Port 1 | Swap Fn and Left Ctrl |
+| Port 2 | Swap Left Alt/Win, remap Right Alt to Right Win, remap App to Right Alt |
+| Port 3 | Port 1 + Port 2 combined |
+| Port 4 | Enable Mouse_Fn dual function (Fn+TrackPoint = scroll, Fn click = middle mouse) |
+| Port 5 | Reverse TrackPoint scroll direction |
+| Port 6 | File system mode (for loading `.TEX` files) |
+
+**With a `.TEX` profile file** loaded, the DIP switches change meaning — Ports 1-3 select which profile (1, 2, or 3) to use. The built-in key swaps from factory mode no longer apply; the `.TEX` file controls everything.
+
+This means a `.TEX` file starts from a clean slate: every key sends its standard keycode unless you explicitly remap it. If you want the factory Fn/Ctrl swap in your config, add it yourself:
+
+```yaml
+profiles:
+  profile_1:
+    layers:
+      normal:
+        fn_key: left_control
+    fn_keys:
+      fn1: [left_control, mouse_middle]
+```
+
+Similarly, for the factory Alt/Win swap:
+
+```yaml
+profiles:
+  profile_2:
+    layers:
+      normal:
+        left_alt: left_win
+        left_win: left_alt
+        right_alt: right_win
+        application: right_alt
+```
+
+The FN layer also has built-in defaults (documented in the [Shinobi user manual](https://cdn.shopify.com/s/files/1/0052/5814/9978/files/Shinobi_A5.pdf?v=1592894303)):
+
+| Combo | Action |
+|-------|--------|
+| FN + Arrow Up | Stop |
+| FN + Arrow Left | Previous Track |
+| FN + Arrow Down | Play/Pause |
+| FN + Arrow Right | Next Track |
+| FN + 1-9 | TrackPoint sensitivity (9 steps) |
+
+These FN defaults apply regardless of whether a `.TEX` file is loaded. You can override them by remapping keys on the `fn1` layer in your config.
 
 ## CLI Reference
 
@@ -237,7 +284,7 @@ uv run pre-commit install        # Install git hooks
 
 ## How It Works
 
-The tool reverse-engineers the `.TEX` binary format (CYFI) used by TEX keyboard firmware. It produces delta-only binaries — only changed keys are written, matching the output of the official web configurator byte-for-byte (verified against captured fixtures).
+The tool reverse-engineers the `.TEX` binary format (CYFI) used by TEX keyboard firmware. It produces delta-only binaries — only remapped keys are written. The keyboard firmware fills in defaults for any key not explicitly listed. (The official web configurator writes full-state binaries that include identity mappings for every key, but the firmware accepts either format.)
 
 Binary format details are documented in [`docs/specs/2026-04-15-tex-config-design.md`](docs/specs/2026-04-15-tex-config-design.md).
 
@@ -250,7 +297,7 @@ Matrix positions, key codes, and default layer bindings are verified against the
 | | tex_yoda_2_configurator | tex-config |
 |---|---|---|
 | Config format | Python API calls | Declarative YAML |
-| Binary encoding | Full-key (all keys emitted) | Delta-only (changed keys only) |
+| Binary encoding | Delta-only (changed keys) | Delta-only (changed keys) |
 | Macro support | Partial | Full (including text shorthand) |
 | Validation | None | Pydantic with JSON Schema export |
 | Keyboards | Shinobi, Yoda2, Shura | Kodachi, Shinobi, Yoda2, Shura |
