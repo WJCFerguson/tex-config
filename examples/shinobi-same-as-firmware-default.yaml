@@ -1,0 +1,15 @@
+# Example TEX Shinobi configuration
+#
+# This matches the behavior you would see if there was no .TEX file
+
+keyboard: shinobi
+layout: ansi
+
+profiles:
+  profile_1: # swap Fn & Ctrl as if there were no .TEX file
+    layers:
+      normal:
+        fn_key: left_control
+    fn_keys:
+      fn1: [left_control, mouse_middle]
+# profile_2 firware default has built-in swapping of Windows/Alt/Menu keys as per the DIP switch definition, unless we change them

@@ -8,37 +8,17 @@ profiles:
   profile_1:
     layers:
       normal:
-        # Swap CapsLock and Left Control
         capslock: left_control
         left_control: capslock
-        # Make the FN key send Ctrl (completes the Ctrl/FN swap below)
-        fn_key: left_control
       fn1:
-        # Number row becomes F-keys on FN1
-        1: f1
-        2: f2
-        3: f3
-        4: f4
-        5: f5
-        6: f6
-        7: f7
-        8: f8
-        9: f9
-        0: f10
-        minus: f11
-        equal: f12
-        escape: grave
-    fn_keys:
-      # Swap: FN1 on Ctrl key position (matches web configurator profile 1 default)
-      fn1: [left_control, mouse_middle]
-
-  profile_2:
-    layers:
-      fn1:
+        # with fn1 (also found on middle mouse by default) to do vi-style motion
+        h: left_arrow
+        j: down_arrow
+        k: up_arrow
+        l: right_arrow
         # Bind FN1+F1 and FN1+F2 to macros
         f1: macro_1
         f2: macro_2
-
 macros:
   macro_1:
     text: "Hello, World!"

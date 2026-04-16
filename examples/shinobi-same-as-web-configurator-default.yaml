@@ -1,0 +1,22 @@
+# Example TEX Shinobi configuration
+#
+# This matches the behavior you would see from the web configurator with no keys
+# changed.
+
+keyboard: shinobi
+layout: ansi
+
+profiles:
+  profile_1: # swap Fn & Ctrl
+    layers:
+      normal:
+        fn_key: left_control
+    fn_keys:
+      fn1: [left_control, mouse_middle]
+  profile_2: # undo the profile_2 firmware default of swapping win/alt/menu
+    layers:
+      normal:
+        left_alt: left_alt
+        left_win: left_win
+        right_alt: right_alt
+        application: application

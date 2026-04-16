@@ -1,8 +1,10 @@
 # tex-config
 
-A local, offline CLI tool for configuring [TEX](https://tex.com.tw/) mechanical keyboards. Reads a declarative YAML config and produces a `.TEX` binary firmware file — no web browser required.
+A local, offline CLI tool for configuring [TEX](https://tex.com.tw/) mechanical keyboards. Reads a declarative YAML config and produces a `.TEX` binary firmware file — no web browser required.  The `.TEX` binary file is copied to the keyboard's USB storage.
 
 > **This project is not affiliated with TEX Electronics.**
+
+The project should be considered Alpha state - use at your own (minimal) risk, and report any issues you find.
 
 ## Supported Keyboards
 
@@ -11,14 +13,15 @@ A local, offline CLI tool for configuring [TEX](https://tex.com.tw/) mechanical 
 - **Yoda2** (ANSI, ISO, JIS) — [configurator](https://program.tex.com.tw/yoda2/)
 - **Shura** (ANSI, ISO, JIS) — [configurator](https://program.tex.com.tw/shura/)
 
+Note the web configurator hides some of these layouts, so perhaps they don't exist, but we are still presenting them based on data found on the configurator sites.
+
 ## Why
 
-TEX keyboards are configured through a [web tool](https://program.tex.com.tw/shinobi/) that produces a `.TEX` binary file you copy to the keyboard's USB storage. This works, but:
+.TEX configuration files can be generated through their web configurators. This works, but:
 
 - It requires an internet connection and a running server
 - It provides no way to version-control your config
-- It provides no way to diff changes
-- It forces you to re-create your entire config from scratch to tweak one key
+- It forces you to re-create your entire config from scratch to tweak a key
 
 `tex-config` replaces the web tool with a simple YAML file and a CLI command.
 
@@ -92,12 +95,9 @@ profiles:
     layers:
       normal:
         capslock: left_control      # CapsLock becomes Ctrl
-        right_alt: fn1              # Right Alt activates FN1 layer
-      fn1:
-        "1": f1                     # FN1+1 = F1
-        escape: grave               # FN1+Esc = backtick
+        right_alt: fn2              # Right Alt activates FN2 layer
       fn2:
-        h: left_arrow               # Vim-style arrows on FN2
+        h: left_arrow               # Vim-style arrows on FN2 layer
         j: down_arrow
         k: up_arrow
         l: right_arrow
@@ -117,8 +117,6 @@ profiles:
       fn2: [capslock]
 ```
 
-If you don't specify FN key positions, the keyboard's hardware defaults are used (see [Firmware Defaults](#firmware-defaults) below).
-
 ### Macros
 
 Define macros and bind them to keys:
@@ -134,10 +132,8 @@ profiles:
 macros:
   macro_1:
     text: "Hello, World!"          # Type a string (US ANSI layout)
+    delay_ms: 10                   # Override inter-key delay (default 50ms)
   macro_2:
-    text: "git commit -m \"\""
-    delay_ms: 30                   # Override inter-key delay (default 50ms)
-  macro_3:
     steps:                         # Explicit key sequences
       - press: left_control
       - press: c
@@ -146,7 +142,7 @@ macros:
       - release: left_control
 ```
 
-The `text` shorthand handles uppercase (shift-wrapping) and shifted symbols automatically.
+The `text` shorthand simply provides a convenient way to define text that this utility translates into a sequence of press and release steps.
 
 ### Multiple Profiles
 
@@ -167,9 +163,9 @@ profiles:
 
 ## Firmware Defaults
 
-Loading a `.TEX` profile file **overrides the keyboard's built-in defaults**. Your config starts from a clean slate: every key sends its standard keycode unless you explicitly remap it. The firmware's factory-mode key swaps and per-profile variations do not carry over.
+Loading our generated `.TEX` profile file **overrides the keyboard's built-in defaults**. 
 
-This means that if the keyboard's factory defaults include swaps or remaps you rely on, you need to replicate them in your config.
+However, the built-in firmware may make some swaps that differ by profile, so it can get a little confusing.
 
 ### Shinobi example
 
@@ -184,46 +180,22 @@ The Shinobi's firmware defaults (documented in the [user manual](https://cdn.sho
 | Port 5 | Reverse TrackPoint scroll direction |
 | Port 6 | File system mode (for loading `.TEX` files) |
 
-With a `.TEX` file loaded, Ports 1-3 select profiles instead, and the swaps above no longer apply. To replicate the Port 1 Fn/Ctrl swap in your config:
+With a `.TEX` file loaded, Ports 1-3 select profiles instead, but while profile 1 starts with a blank slate (does *not* swap Fn and Left Ctrl), the default for profile 2 *does* perform its Alt/Win/App key swapping by default, unless your config instructs otherwise.
+
+To *undo* the default swapping in *profile_2* and take it back to being like *profile_1*:
 
 ```yaml
 profiles:
-  profile_1:
+  profile_2:
     layers:
       normal:
-        fn_key: left_control
-    fn_keys:
-      fn1: [left_control, mouse_middle]
-```
-
-To replicate the Port 2 Alt/Win swap:
-
-```yaml
-profiles:
-  profile_1:
-    layers:
-      normal:
-        left_alt: left_win
-        left_win: left_alt
-        right_alt: right_win
-        application: right_alt
+        left_alt: left_alt
+        left_win: left_win
+        right_alt: right_alt
+        application: application
 ```
 
 Other TEX keyboards likely have similar per-profile firmware defaults. Check your keyboard's user manual for details.
-
-### FN layer defaults
-
-The FN layer has built-in defaults that apply regardless of whether a `.TEX` file is loaded (Shinobi):
-
-| Combo | Action |
-|-------|--------|
-| FN + Arrow Up | Stop |
-| FN + Arrow Left | Previous Track |
-| FN + Arrow Down | Play/Pause |
-| FN + Arrow Right | Next Track |
-| FN + 1-9 | TrackPoint sensitivity (9 steps) |
-
-You can override these by remapping keys on the `fn1` layer in your config.
 
 ## CLI Reference
 
