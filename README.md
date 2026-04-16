@@ -168,12 +168,16 @@ profiles:
 
 ## Firmware Defaults
 
-TEX keyboards have two operating modes controlled by DIP switches on the back:
+Loading a `.TEX` profile file **overrides the keyboard's built-in defaults**. Your config starts from a clean slate: every key sends its standard keycode unless you explicitly remap it. The firmware's factory-mode key swaps and per-profile variations do not carry over.
 
-**Without a `.TEX` profile file** (factory mode), the DIP switches control built-in key swaps:
+This means that if the keyboard's factory defaults include swaps or remaps you rely on, you need to replicate them in your config.
 
-| DIP Port | Shinobi Effect |
-|----------|----------------|
+### Shinobi example
+
+The Shinobi's firmware defaults (documented in the [user manual](https://cdn.shopify.com/s/files/1/0052/5814/9978/files/Shinobi_A5.pdf?v=1592894303)) vary by DIP switch. Without a `.TEX` file loaded:
+
+| DIP Port | Effect |
+|----------|--------|
 | Port 1 | Swap Fn and Left Ctrl |
 | Port 2 | Swap Left Alt/Win, remap Right Alt to Right Win, remap App to Right Alt |
 | Port 3 | Port 1 + Port 2 combined |
@@ -181,9 +185,7 @@ TEX keyboards have two operating modes controlled by DIP switches on the back:
 | Port 5 | Reverse TrackPoint scroll direction |
 | Port 6 | File system mode (for loading `.TEX` files) |
 
-**With a `.TEX` profile file** loaded, the DIP switches change meaning — Ports 1-3 select which profile (1, 2, or 3) to use. The built-in key swaps from factory mode no longer apply; the `.TEX` file controls everything.
-
-This means a `.TEX` file starts from a clean slate: every key sends its standard keycode unless you explicitly remap it. If you want the factory Fn/Ctrl swap in your config, add it yourself:
+With a `.TEX` file loaded, Ports 1-3 select profiles instead, and the swaps above no longer apply. To replicate the Port 1 Fn/Ctrl swap in your config:
 
 ```yaml
 profiles:
@@ -195,11 +197,11 @@ profiles:
       fn1: [left_control, mouse_middle]
 ```
 
-Similarly, for the factory Alt/Win swap:
+To replicate the Port 2 Alt/Win swap:
 
 ```yaml
 profiles:
-  profile_2:
+  profile_1:
     layers:
       normal:
         left_alt: left_win
@@ -208,7 +210,11 @@ profiles:
         application: right_alt
 ```
 
-The FN layer also has built-in defaults (documented in the [Shinobi user manual](https://cdn.shopify.com/s/files/1/0052/5814/9978/files/Shinobi_A5.pdf?v=1592894303)):
+Other TEX keyboards likely have similar per-profile firmware defaults. Check your keyboard's user manual for details.
+
+### FN layer defaults
+
+The FN layer has built-in defaults that apply regardless of whether a `.TEX` file is loaded (Shinobi):
 
 | Combo | Action |
 |-------|--------|
@@ -218,7 +224,7 @@ The FN layer also has built-in defaults (documented in the [Shinobi user manual]
 | FN + Arrow Right | Next Track |
 | FN + 1-9 | TrackPoint sensitivity (9 steps) |
 
-These FN defaults apply regardless of whether a `.TEX` file is loaded. You can override them by remapping keys on the `fn1` layer in your config.
+You can override these by remapping keys on the `fn1` layer in your config.
 
 ## CLI Reference
 
